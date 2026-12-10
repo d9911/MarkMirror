@@ -37,7 +37,21 @@
   const menu = document.getElementById('language-options');
   const current = document.getElementById('language-current');
   const options = [...document.querySelectorAll('[data-language]')];
-  let language = ['ru', 'en', 'es'].includes(localStorage.getItem('markMirrorLanguage')) ? localStorage.getItem('markMirrorLanguage') : 'ru';
+  // ?lang= in the link, then the saved choice, then the browser language.
+  const supportedLanguages = ['ru', 'en', 'es'];
+  const pickLanguage = () => {
+    const query = new URLSearchParams(window.location.search).get('lang');
+    if (supportedLanguages.includes(query)) {
+      localStorage.setItem('markMirrorLanguage', query);
+      return query;
+    }
+    const saved = localStorage.getItem('markMirrorLanguage');
+    if (supportedLanguages.includes(saved)) return saved;
+    const browser = (navigator.language || 'en').slice(0, 2).toLowerCase();
+    if (['ru', 'uk', 'be', 'kk'].includes(browser)) return 'ru';
+    return browser === 'es' ? 'es' : 'en';
+  };
+  let language = pickLanguage();
 
   const apply = next => {
     language = next;

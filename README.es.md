@@ -1,14 +1,21 @@
-[English](README.md) | Español | [Русский](README.ru.md)
-
 # MarkMirror
 
-## Propósito
+<img src="src/img/logoMarkMirror.svg" alt="MarkMirror icon" width="96">
+
+[English](README.md) · [Русский](README.ru.md) · [Español](README.es.md)
+
+![JavaScript ES modules](https://img.shields.io/badge/JavaScript-ES%20modules-F7DF1E?logo=javascript&logoColor=black)
+![CodeMirror 6](https://img.shields.io/badge/CodeMirror-6-D30707)
+![Marked 9.1.6](https://img.shields.io/badge/Marked-9.1.6-333333?logo=markdown&logoColor=white)
+![DOMPurify 3.0.5](https://img.shields.io/badge/DOMPurify-3.0.5-1A73E8)
+![App PWA](https://img.shields.io/badge/App-PWA-5A0FC8?logo=pwa&logoColor=white)
+[![Check](https://github.com/d9911/MarkMirror/actions/workflows/check.yml/badge.svg)](https://github.com/d9911/MarkMirror/actions/workflows/check.yml)
 
 MarkMirror es un editor Markdown basado en navegador con paneles de edición y vista previa.
 
-## Dirección web
+**En línea:** [mark-mirror.d9911.org](https://mark-mirror.d9911.org/)
 
-<https://mark-mirror.d9911.org/>
+![Interfaz de MarkMirror](docs/screenshot.png)
 
 ## Funciones verificadas
 
@@ -19,12 +26,6 @@ MarkMirror es un editor Markdown basado en navegador con paneles de edición y v
 - Proporciona controles de búsqueda y reemplazo, incluidas opciones de expresiones regulares, distinción de mayúsculas, palabras completas y confirmación, además de un panel de analítica.
 - Guarda el contenido del documento y los ajustes en `localStorage` del navegador.
 - Incluye un manifiesto web; `PWAManager` registra `sw.js` y gestiona una solicitud de instalación cuando el navegador la proporciona. El service worker almacena archivos estáticos del mismo origen. Esto describe solamente la implementación incluida; la compatibilidad del navegador y la disponibilidad de recursos determinan su comportamiento.
-
-## Uso
-
-1. Escribe Markdown en el editor o importa un archivo `.md`/`.txt`.
-2. Consulta la vista previa y usa los controles de ajustes, búsqueda/reemplazo o analítica según lo necesites.
-3. Exporta el documento como `.md` o `.html` cuando sea necesario.
 
 ## Desarrollo local y compilación
 
@@ -41,10 +42,12 @@ El repositorio no contiene un manifiesto de paquetes, lockfile ni configuración
 
 La app usa HTML, CSS, módulos JavaScript, `localStorage`, Web App Manifest y Service Worker del navegador. El documento carga módulos CodeMirror 6 desde esm.sh, Highlight.js 11.9.0 desde cdnjs y DOMPurify 3.0.5 junto con Marked 9.1.6 desde jsDelivr. No hay configuración de dependencias de Node.js en el repositorio.
 
-## Licencia
-
-Los términos de distribución y licencia están en [LICENSE](LICENSE), incluidos los términos adicionales específicos del proyecto.
-
 ## Autor
 
 El aviso de copyright del repositorio identifica a Denis Gutsuliak (`d9911.org`), 2024–2025.
+
+## Licencia
+
+Lee los términos completos en [LICENSE](LICENSE).
+
+[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)

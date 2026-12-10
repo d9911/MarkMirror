@@ -1,14 +1,21 @@
-English | [Español](README.es.md) | [Русский](README.ru.md)
-
 # MarkMirror
 
-## Purpose
+<img src="src/img/logoMarkMirror.svg" alt="MarkMirror icon" width="96">
+
+[English](README.md) · [Русский](README.ru.md) · [Español](README.es.md)
+
+![JavaScript ES modules](https://img.shields.io/badge/JavaScript-ES%20modules-F7DF1E?logo=javascript&logoColor=black)
+![CodeMirror 6](https://img.shields.io/badge/CodeMirror-6-D30707)
+![Marked 9.1.6](https://img.shields.io/badge/Marked-9.1.6-333333?logo=markdown&logoColor=white)
+![DOMPurify 3.0.5](https://img.shields.io/badge/DOMPurify-3.0.5-1A73E8)
+![App PWA](https://img.shields.io/badge/App-PWA-5A0FC8?logo=pwa&logoColor=white)
+[![Check](https://github.com/d9911/MarkMirror/actions/workflows/check.yml/badge.svg)](https://github.com/d9911/MarkMirror/actions/workflows/check.yml)
 
 MarkMirror is a browser-based Markdown editor with editing and preview panels.
 
-## Web address
+**Live:** [mark-mirror.d9911.org](https://mark-mirror.d9911.org/)
 
-<https://mark-mirror.d9911.org/>
+![MarkMirror interface](docs/screenshot.png)
 
 ## Verified capabilities
 
@@ -19,12 +26,6 @@ MarkMirror is a browser-based Markdown editor with editing and preview panels.
 - Provide search and replace controls, including regular-expression, case-sensitive, whole-word, and confirmation options, plus an analytics panel.
 - Save document content and settings in browser `localStorage`.
 - Include a web manifest; `PWAManager` registers `sw.js` and handles an install prompt when the browser provides one. The service worker caches same-origin static files. This describes the shipped implementation only; browser support and resource availability determine its behavior.
-
-## Usage
-
-1. Write Markdown in the editor or import a `.md`/`.txt` file.
-2. Read the preview and use the settings, search/replace, or analytics controls as needed.
-3. Export the document as `.md` or `.html` when required.
 
 ## Local development and build
 
@@ -41,10 +42,12 @@ The repository has no tracked package manifest, lockfile, or project-local build
 
 The app uses browser HTML, CSS, JavaScript modules, `localStorage`, Web App Manifest, and Service Worker APIs. Its document loads CodeMirror 6 modules from esm.sh, Highlight.js 11.9.0 from cdnjs, and DOMPurify 3.0.5 plus Marked 9.1.6 from jsDelivr. No Node.js dependency configuration is tracked.
 
-## License
-
-Distribution and license terms are in [LICENSE](LICENSE), including the repository's additional project-specific terms.
-
 ## Author
 
 The repository copyright notice identifies Denis Gutsuliak (`d9911.org`), 2024–2025.
+
+## License
+
+Read the complete terms in [LICENSE](LICENSE).
+
+[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)

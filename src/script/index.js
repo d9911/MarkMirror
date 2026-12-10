@@ -10,6 +10,115 @@ import { AnalyticsPanel } from '../ui/analyticsPanel.js';
 import { PWAManager } from '../utils/pwa.js';
 import { SearchReplace } from '../ui/searchReplace.js';
 
+// English demo document for EN/ES visitors; the Russian one stays in getDefaultContent().
+const DEFAULT_CONTENT_EN = `# Welcome to MarkMirror Mobile! 🚀
+
+A **Markdown editor** with a live two-panel preview.
+
+## What it can do
+
+### ✨ Text formatting
+- **Bold text**
+- *Italic text*
+- ~~Strikethrough~~
+- \`Inline code\`
+
+### 📝 Lists
+1. Numbered list
+2. Second item
+3. Third item
+
+- Bulleted list
+- Another item
+  - Nested item
+
+### ✅ Tasks
+- [ ] Open task
+- [x] Completed task
+- [ ] One more task
+
+### 🔗 Links and images
+[Link to GitHub](https://github.com)
+![MarkMirror logo](src/img/icon-192x192.png)
+
+### 📊 Tables
+| Feature | Status | Priority |
+|---------|--------|----------|
+| Editor | ✅ Ready | High |
+| Preview | ✅ Ready | High |
+| Themes | ✅ Ready | Medium |
+| Export | ✅ Ready | Medium |
+
+### 💻 Code blocks
+\`\`\`javascript
+function hello() {
+    console.log("Hello, world!");
+    return "MarkMirror works!";
+}
+
+hello();
+\`\`\`
+
+\`\`\`python
+def fibonacci(n):
+    if n <= 1:
+        return n
+    return fibonacci(n-1) + fibonacci(n-2)
+
+print(fibonacci(10))
+\`\`\`
+
+### 💬 Quotes
+> This is a quote.
+> It can span several lines
+> and is shown with a left indent.
+
+### 🎯 HTML elements
+<details>
+<summary>Collapsible block</summary>
+This content is hidden by default and opens on click.
+</details>
+
+<kbd>Ctrl</kbd> + <kbd>S</kbd> - save
+<kbd>Ctrl</kbd> + <kbd>O</kbd> - open a file
+
+<mark>Highlighted text</mark> draws attention.
+
+---
+
+## 🛠️ Settings
+
+Use the ⚙️ button in the top right corner to configure:
+- Markdown autocompletion
+- Synchronized scrolling
+- Parser selection
+- Preview zoom
+
+## 📱 Mobile support
+
+On phones, switch between the panels with the "Editor" and "Preview" tabs.
+
+## 🎨 Themes
+
+Press 🌙/☀️ to switch between the light and dark themes.
+
+---
+
+**Start editing this text to see MarkMirror in action!**
+
+Try to:
+1. Turn on synchronized scrolling in the settings
+2. Scroll this text and watch the preview
+3. Export to HTML or Markdown
+4. Import your own .md file
+
+### Text diagram
+\`\`\`
+Idea → Planning → Development → Testing → Deploy
+\`\`\`
+
+*Enjoy MarkMirror Mobile!* ✨`;
+
 class MarkMirrorApp {
   constructor() {
     this.editor = null;
@@ -809,6 +918,8 @@ class MarkMirrorApp {
 
   // Get default content for demonstration
   getDefaultContent() {
+    const language = window.markMirrorI18n?.language || 'ru';
+    if (language !== 'ru') return DEFAULT_CONTENT_EN;
     return `# Добро пожаловать в MarkMirror Mobile! 🚀
 
 Это **мощный Markdown редактор** с двухпанельным интерфейсом.
@@ -837,7 +948,7 @@ class MarkMirrorApp {
 
 ### 🔗 Ссылки и изображения
 [Ссылка на GitHub](https://github.com)
-![Логотип MarkMirror](src/img/icon-512x512.png)
+![Логотип MarkMirror](src/img/icon-192x192.png)
 
 ### 📊 Таблицы
 | Заголовок 1 | Заголовок 2 | Заголовок 3 |

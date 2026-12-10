@@ -123,8 +123,12 @@ export class PWAManager {
     // Setup update notifications
     setupUpdateNotifications() {
         if ('serviceWorker' in navigator) {
+            // On the first visit the new worker only claims the page; reloading then would load everything twice.
+            const hadController = Boolean(navigator.serviceWorker.controller);
+            let reloading = false;
             navigator.serviceWorker.addEventListener('controllerchange', () => {
-                console.log('🔄 PWA: Service worker controller changed');
+                if (!hadController || reloading) return;
+                reloading = true;
                 // Reload the page to get the latest version
                 window.location.reload();
             });
@@ -179,8 +183,13 @@ export class PWAManager {
             installBtn = document.createElement('button');
             installBtn.id = 'pwa-install-btn';
             installBtn.className = 'btn btn-secondary pwa-install-btn';
-            installBtn.innerHTML = '📱 Установить приложение';
-            installBtn.title = 'Установить MarkMirror как приложение';
+            const installText = {
+                ru: ['📱 Установить приложение', 'Установить MarkMirror как приложение'],
+                en: ['📱 Install app', 'Install MarkMirror as an app'],
+                es: ['📱 Instalar app', 'Instalar MarkMirror como aplicación']
+            }[window.markMirrorI18n?.language] || ['📱 Установить приложение', 'Установить MarkMirror как приложение'];
+            installBtn.textContent = installText[0];
+            installBtn.title = installText[1];
             
             // Add to header controls
             const headerRight = document.querySelector('.header-right .controls');

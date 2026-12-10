@@ -1,4 +1,4 @@
-const CACHE_NAME = 'markmirror-static-v2.1.2';
+const CACHE_NAME = 'markmirror-static-v2.2.0';
 
 const STATIC_FILES = [
   './',
@@ -9,6 +9,9 @@ const STATIC_FILES = [
   './src/style/index.css',
   './src/style/editor-actions.css',
   './src/ui/editor.js',
+  './src/vendor/codemirror.js',
+  './src/vendor/highlight/default.min.css',
+  './src/vendor/highlight/github-dark.min.css',
   './src/ui/simpleEditor.js',
   './src/ui/preview.js',
   './src/ui/analyticsPanel.js',

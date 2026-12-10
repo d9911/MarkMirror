@@ -128,16 +128,23 @@ export class PreviewPanel {
             gap: 0.5rem;
         `;
 
+        const labels = {
+            ru: ['строк', 'слов', 'символов', 'заголовков', 'ссылок', 'изображений', 'блоков кода', 'элементов списка', 'задач'],
+            en: ['lines', 'words', 'characters', 'headings', 'links', 'images', 'code blocks', 'list items', 'tasks'],
+            es: ['líneas', 'palabras', 'caracteres', 'encabezados', 'enlaces', 'imágenes', 'bloques de código', 'elementos de lista', 'tareas']
+        };
+        const [lines, words, chars, headers, links, images, code, lists, tasks] =
+            labels[window.markMirrorI18n?.language] || labels.ru;
         const statsItems = [
-            `📝 ${stats.lines} строк`,
-            `🔤 ${stats.words} слов`,
-            `📊 ${stats.characters} символов`,
-            stats.headers > 0 ? `📋 ${stats.headers} заголовков` : null,
-            stats.links > 0 ? `🔗 ${stats.links} ссылок` : null,
-            stats.images > 0 ? `🖼️ ${stats.images} изображений` : null,
-            stats.codeBlocks > 0 ? `💻 ${stats.codeBlocks} блоков кода` : null,
-            stats.lists > 0 ? `📋 ${stats.lists} элементов списка` : null,
-            stats.tasks > 0 ? `✅ ${stats.tasks} задач` : null
+            `📝 ${stats.lines} ${lines}`,
+            `🔤 ${stats.words} ${words}`,
+            `📊 ${stats.characters} ${chars}`,
+            stats.headers > 0 ? `📋 ${stats.headers} ${headers}` : null,
+            stats.links > 0 ? `🔗 ${stats.links} ${links}` : null,
+            stats.images > 0 ? `🖼️ ${stats.images} ${images}` : null,
+            stats.codeBlocks > 0 ? `💻 ${stats.codeBlocks} ${code}` : null,
+            stats.lists > 0 ? `📋 ${stats.lists} ${lists}` : null,
+            stats.tasks > 0 ? `✅ ${stats.tasks} ${tasks}` : null
         ].filter(Boolean);
 
         header.innerHTML = statsItems.map(item => `<span>${item}</span>`).join('');

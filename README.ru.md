@@ -1,14 +1,21 @@
-[English](README.md) | [Español](README.es.md) | Русский
-
 # MarkMirror
 
-## Назначение
+<img src="src/img/logoMarkMirror.svg" alt="MarkMirror icon" width="96">
+
+[English](README.md) · [Русский](README.ru.md) · [Español](README.es.md)
+
+![JavaScript ES modules](https://img.shields.io/badge/JavaScript-ES%20modules-F7DF1E?logo=javascript&logoColor=black)
+![CodeMirror 6](https://img.shields.io/badge/CodeMirror-6-D30707)
+![Marked 9.1.6](https://img.shields.io/badge/Marked-9.1.6-333333?logo=markdown&logoColor=white)
+![DOMPurify 3.0.5](https://img.shields.io/badge/DOMPurify-3.0.5-1A73E8)
+![App PWA](https://img.shields.io/badge/App-PWA-5A0FC8?logo=pwa&logoColor=white)
+[![Check](https://github.com/d9911/MarkMirror/actions/workflows/check.yml/badge.svg)](https://github.com/d9911/MarkMirror/actions/workflows/check.yml)
 
 MarkMirror — браузерный Markdown-редактор с панелями редактирования и предпросмотра.
 
-## Веб-адрес
+**Онлайн:** [mark-mirror.d9911.org](https://mark-mirror.d9911.org/)
 
-<https://mark-mirror.d9911.org/>
+![Интерфейс MarkMirror](docs/screenshot.png)
 
 ## Подтверждённые возможности
 
@@ -19,12 +26,6 @@ MarkMirror — браузерный Markdown-редактор с панелям�
 - Предоставляет поиск и замену, в том числе с регулярными выражениями, учётом регистра, целыми словами и подтверждением, а также панель аналитики.
 - Хранит содержимое документа и настройки в браузерном `localStorage`.
 - Содержит web manifest; `PWAManager` регистрирует `sw.js` и обрабатывает запрос установки, когда его предоставляет браузер. Service worker кэширует статические файлы того же origin. Это описание включённой реализации; поддержка браузером и доступность ресурсов определяют её работу.
-
-## Использование
-
-1. Введите Markdown в редакторе или импортируйте файл `.md`/`.txt`.
-2. Откройте предпросмотр и при необходимости используйте настройки, поиск/замену или аналитику.
-3. Экспортируйте документ в `.md` или `.html`, когда это нужно.
 
 ## Локальная разработка и сборка
 
@@ -41,10 +42,12 @@ MarkMirror — браузерный Markdown-редактор с панелям�
 
 Приложение использует браузерные HTML, CSS, JavaScript-модули, `localStorage`, Web App Manifest и Service Worker API. Документ загружает модули CodeMirror 6 с esm.sh, Highlight.js 11.9.0 с cdnjs, а DOMPurify 3.0.5 и Marked 9.1.6 — с jsDelivr. Конфигурация Node.js-зависимостей не отслеживается.
 
-## Лицензия
-
-Условия распространения и лицензирования находятся в [LICENSE](LICENSE), включая дополнительные условия, специфичные для этого проекта.
-
 ## Автор
 
 Уведомление о copyright в репозитории указывает Denis Gutsuliak (`d9911.org`), 2024–2025.
+
+## Лицензия
+
+Полные условия — в файле [LICENSE](LICENSE).
+
+[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
