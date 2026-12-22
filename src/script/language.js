@@ -86,5 +86,11 @@
     if (!trigger.contains(event.target) && !menu.contains(event.target)) close();
   });
   apply(language);
+
+  // Keeps the last year of the project in the footer up to date.
+  document.querySelectorAll('[data-current-year]').forEach(element => {
+    element.dateTime = element.textContent = String(new Date().getFullYear());
+  });
+
   window.markMirrorI18n = { get language() { return language; } };
 })();

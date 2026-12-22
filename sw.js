@@ -1,4 +1,4 @@
-const CACHE_NAME = 'markmirror-static-v2.2.0';
+const CACHE_NAME = 'markmirror-static-v2.2.1';
 
 const STATIC_FILES = [
   './',

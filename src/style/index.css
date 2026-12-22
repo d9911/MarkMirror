@@ -1794,3 +1794,20 @@ body {
     border-radius: var(--border-radius);
   }
 }
+
+/* Project years on the left, its icon in the middle, the author on the right. */
+.app-footer {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  flex: none;
+  gap: 12px;
+  padding: 4px 16px 8px;
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.app-footer a {
+  justify-self: end;
+  color: inherit;
+}
