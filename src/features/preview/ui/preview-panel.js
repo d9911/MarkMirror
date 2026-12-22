@@ -1,7 +1,7 @@
 // Preview panel for MarkMirror Mobile
 // Handles plain text and HTML preview with synchronized scrolling
 
-import { MarkdownParser } from '../utils/markdownParser.js';
+import { MarkdownParser } from '../domain/markdown-parser.js';
 
 export class PreviewPanel {
     constructor(options = {}) {

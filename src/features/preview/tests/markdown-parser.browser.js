@@ -1,7 +1,7 @@
 // Unit tests for MarkMirror Markdown Parser
 // Simple test framework for browser environment
 
-import { MarkdownParser } from '../utils/markdownParser.js';
+import { MarkdownParser } from '../domain/markdown-parser.js';
 
 class TestRunner {
     constructor() {

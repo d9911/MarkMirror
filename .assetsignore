@@ -5,10 +5,8 @@
 !robots.txt
 !sitemap.xml
 !sw.js
-!favicon.ico
-!manifest.json
-!browserconfig.xml
 !src/
 !src/**
-src/resource/
-src/tests/
+src/features/preview/tests/
+*.test.js
+.DS_Store

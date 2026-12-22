@@ -188,7 +188,7 @@ console.log('Hello, World!');
             
             try {
                 // Import and run tests
-                const { runner } = await import('./markdownParser.test.js');
+                const { runner } = await import('./markdown-parser.browser.js');
                 const success = await runner.run();
                 
                 status.className = success ? 'status success' : 'status error';

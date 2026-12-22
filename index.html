@@ -26,7 +26,7 @@
 
     <!-- Microsoft Tiles -->
     <meta name="msapplication-TileImage" content="src/img/icon-144x144.png" />
-    <meta name="msapplication-config" content="browserconfig.xml" />
+    <meta name="msapplication-config" content="src/img/browserconfig.xml" />
 
     <!-- External Libraries -->
     <!-- CodeMirror 6: one pinned local bundle (tools/codemirror) instead of ~200 CDN modules -->
@@ -55,10 +55,10 @@
     <script defer src="https://cdn.jsdelivr.net/npm/marked@9.1.6/marked.min.js"></script>
 
     <!-- Custom Styles -->
-    <link rel="stylesheet" href="src/style/index.css" />
+    <link rel="stylesheet" href="src/app/styles/main.css" />
 
     <!-- Editor Actions Module -->
-    <link rel="stylesheet" href="src/style/editor-actions.css" />
+    <link rel="stylesheet" href="src/features/editor/editor-actions.css" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="color-scheme" content="dark" />
     <link rel="canonical" href="https://mark-mirror.d9911.org/" />
@@ -72,10 +72,10 @@
     <meta name="twitter:title" content="MarkMirror — Markdown-редактор с живым превью" />
     <meta name="twitter:description" content="Редактируйте Markdown в двухпанельном интерфейсе с безопасным живым превью и синхронной прокруткой." />
     <meta name="twitter:image" content="https://mark-mirror.d9911.org/src/img/icon-512x512.png" />
-    <link rel="icon" href="favicon.ico" sizes="any" />
+    <link rel="icon" href="src/img/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href="src/img/icon-32x32.png" />
     <link rel="apple-touch-icon" sizes="192x192" href="src/img/icon-192x192.png" />
-    <link rel="manifest" href="manifest.json" />
+    <link rel="manifest" href="src/manifest.webmanifest" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -368,8 +368,6 @@
     </div>
 
     <!-- Scripts -->
-    <script defer src="src/utils/editor-actions.js"></script>
-    <script defer src="src/script/language.js"></script>
-    <script type="module" src="src/script/index.js"></script>
+    <script type="module" src="src/app/main.js"></script>
   </body>
 </html>

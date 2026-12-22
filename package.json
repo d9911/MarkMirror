@@ -1,0 +1,25 @@
+{
+  "name": "mark-mirror",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Markdown editor with a live preview.",
+  "type": "module",
+  "scripts": {
+    "dev": "npx wrangler dev",
+    "check": "node .github/scripts/check-site.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/d9911/MarkMirror.git"
+  },
+  "author": {
+    "name": "Denis Gutsuliak",
+    "email": "admin@d9911.org",
+    "url": "https://d9911.org/"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "bugs": {
+    "url": "https://github.com/d9911/MarkMirror/issues"
+  },
+  "homepage": "https://mark-mirror.d9911.org/"
+}
