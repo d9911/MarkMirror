@@ -39,3 +39,6 @@ next-env.d.ts
 Icon?
 # Icon? also matches an "icons" folder on case-insensitive file systems; keep it tracked
 !icons/
+
+# Local Wrangler cache
+.wrangler/

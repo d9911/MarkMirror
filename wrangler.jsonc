@@ -1,0 +1,9 @@
+{
+  // Worker name in the Cloudflare account; a different name would create a second Worker.
+  "name": "mark-mirror",
+  "compatibility_date": "2026-12-22",
+  // .assetsignore lists the files that are published.
+  "assets": {
+    "directory": "."
+  }
+}

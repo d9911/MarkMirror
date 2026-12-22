@@ -1,0 +1,14 @@
+# Publish only the files the page needs at runtime.
+*
+.*
+!index.html
+!robots.txt
+!sitemap.xml
+!sw.js
+!favicon.ico
+!manifest.json
+!browserconfig.xml
+!src/
+!src/**
+src/resource/
+src/tests/
