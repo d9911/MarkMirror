@@ -1,0 +1,232 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--page);
+  scroll-padding-top: 0.75rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  position: relative;
+  margin: 0;
+  color: var(--ink);
+  font: 400 1rem/1.5 var(--font);
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+dl,
+dd {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+button,
+input {
+  color: inherit;
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+svg {
+  flex: none;
+}
+
+[hidden],
+.hidden {
+  display: none !important;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--glass-violet) 45%, transparent);
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+input[type='checkbox'],
+input[type='range'] {
+  accent-color: var(--violet);
+}
+
+kbd {
+  padding: 0.15em 0.45em;
+  border: 1px solid var(--edge);
+  border-bottom-width: 3px;
+  border-radius: 6px;
+  background: var(--panel);
+  font: 0.8125em/1.4 var(--mono);
+  font-stretch: semi-condensed;
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 100;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--page);
+}
+
+.skip-link:not(:focus) {
+  transform: translateY(-200%);
+}
+
+/* Glass is cut the same way everywhere: one large corner and one small. The right half of the page mirrors it. */
+.btn {
+  display: inline-flex;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0 1rem;
+  border: 1px solid var(--edge);
+  border-radius: 16px 5px;
+  background: var(--panel);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.btn:hover,
+.btn[aria-expanded='true'],
+.btn[aria-pressed='true'] {
+  border-color: var(--ink);
+  background: var(--well);
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+.btn-icon {
+  padding: 0;
+}
+
+.btn-main {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--page);
+}
+
+.btn-main:hover {
+  background: color-mix(in srgb, var(--ink) 85%, var(--glass-violet));
+}
+
+.header-right .btn,
+.toolbar__side--right .btn,
+.preview-panel .btn {
+  border-radius: 5px 16px;
+}
+
+.popover {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 0.5rem);
+  right: var(--side);
+  width: min(26rem, 100% - 2 * var(--side));
+  max-height: calc(100svh - 6rem);
+  padding: 1.25rem;
+  overflow-y: auto;
+  border: 1px solid var(--edge);
+  border-radius: 6px 28px;
+  background: var(--panel);
+  box-shadow: 0 1.5rem 4rem rgb(10 5 25 / 0.45);
+}
+
+.popover h2,
+.modal h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.popover__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.modal {
+  width: min(46rem, 100% - 1.5rem);
+  max-height: min(85svh, 60rem);
+  padding: 1.5rem;
+  border: 1px solid var(--edge);
+  border-radius: 6px 36px;
+  background: var(--panel);
+  color: var(--ink);
+}
+
+.modal::backdrop {
+  background: rgb(10 5 25 / 0.65);
+}
+
+.modal .markdown-body {
+  margin-top: 1rem;
+}
+
+.notice {
+  position: fixed;
+  z-index: 100;
+  top: 1rem;
+  right: 1rem;
+  max-width: min(22rem, 100vw - 2rem);
+  padding: 0.875rem 1.25rem;
+  border-radius: 5px 20px;
+  border: 1px solid var(--page);
+  background: var(--ink);
+  color: var(--page);
+  font-weight: 600;
+  animation: notice-in 0.25s ease-out;
+}
+
+.notice--error {
+  background: #a30f31;
+  color: #fff;
+}
+
+.notice--leaving {
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+/* A notice opens from its middle, like the two halves of a reflection. */
+@keyframes notice-in {
+  from {
+    clip-path: inset(0 50%);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

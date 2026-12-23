@@ -1,0 +1,105 @@
+.search-panel {
+  display: grid;
+  gap: 0.875rem;
+}
+
+.search-group {
+  display: grid;
+  gap: 0.375rem;
+}
+
+.search-group label {
+  font-weight: 600;
+}
+
+.search-row,
+.search-actions,
+.confirm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.search-field {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.75rem;
+  flex: 1 1 9rem;
+  padding: 0 0.875rem;
+  border: 1px solid var(--edge);
+  border-radius: 14px 5px;
+  background: var(--page);
+}
+
+.search-field::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.search-field.regex-error {
+  border-color: var(--ruby);
+}
+
+.btn-option {
+  padding: 0;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  font-stretch: 75%;
+}
+
+.btn-option[data-active='true'],
+#replace-confirm-mode[data-active='true'] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--page);
+}
+
+.search-results {
+  margin-left: 0.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.confirm-mode-controls {
+  display: grid;
+  gap: 0.625rem;
+}
+
+.confirm-match-info {
+  overflow-wrap: anywhere;
+}
+
+.search-status {
+  font-weight: 600;
+}
+
+.search-status.error {
+  color: var(--ruby);
+}
+
+.search-status.success {
+  color: var(--leaf);
+}
+
+.search-shortcuts summary {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.search-shortcuts dl > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.25rem 0;
+}
+
+.search-shortcuts dd {
+  color: var(--muted);
+  text-align: right;
+}

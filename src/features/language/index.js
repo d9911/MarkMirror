@@ -1,1 +1,1 @@
-import './language.js';
+export { createLanguageMenu } from './language.js';

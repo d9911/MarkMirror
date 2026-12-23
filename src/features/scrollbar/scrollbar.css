@@ -1,0 +1,62 @@
+.has-prism {
+  --side: clamp(2.25rem, 3vw, 3rem); /* the content does not go under the prism */
+  scrollbar-width: none;
+}
+
+.has-prism::-webkit-scrollbar {
+  display: none;
+}
+
+.prism-scrollbar {
+  --glass: linear-gradient(var(--glass-ruby), var(--glass-amber), var(--glass-leaf), var(--glass-sky), var(--glass-violet));
+  position: fixed;
+  z-index: 40;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 1.75rem;
+}
+
+/* White light comes from below, the prism splits it into a spectrum above. */
+.prism-scrollbar::before,
+.prism-scrollbar::after {
+  position: absolute;
+  left: 50%;
+  content: '';
+}
+
+.prism-scrollbar::before {
+  top: 0;
+  width: 8px;
+  height: calc(var(--place) + 11px);
+  margin-left: -4px;
+  background: var(--glass) 0 0 / 100% 100vh;
+}
+
+.prism-scrollbar::after {
+  top: calc(var(--place) + 11px);
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--edge);
+}
+
+.prism {
+  position: absolute;
+  z-index: 1;
+  top: var(--place);
+  left: 50%;
+  width: 22px;
+  height: 22px;
+  margin-left: -11px;
+  border: 2px solid var(--page);
+  border-radius: 3px;
+  background: linear-gradient(135deg, var(--ink) 50%, color-mix(in srgb, var(--ink) 65%, var(--glass-violet)) 50%);
+  cursor: grab;
+  rotate: var(--turn);
+  touch-action: none;
+}
+
+.prism:active {
+  cursor: grabbing;
+}

@@ -1,6 +1,8 @@
 // Analytics Panel UI for MarkMirror Mobile
 // Displays usage statistics and metrics
 
+import { t, translatePage } from '../../shared/i18n/index.js';
+
 export class AnalyticsPanel {
     constructor(analytics) {
         this.analytics = analytics;
@@ -17,12 +19,12 @@ export class AnalyticsPanel {
         panel.innerHTML = `
             <div class="analytics-content">
                 <div class="analytics-header">
-                    <h3>📊 Аналитика использования</h3>
+                    <h3 data-i18n="analytics"></h3>
                     <div class="analytics-controls">
-                        <button id="refresh-analytics" class="btn btn-small" title="Обновить данные">🔄</button>
-                        <button id="export-analytics" class="btn btn-small" title="Экспорт статистики">📤</button>
-                        <button id="clear-analytics" class="btn btn-small btn-danger" title="Очистить данные">🗑️</button>
-                        <button id="close-analytics" class="btn btn-icon">✕</button>
+                        <button id="refresh-analytics" class="btn btn-icon" type="button" data-i18n-title="refresh" data-i18n-aria-label="refresh"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2 6M20 5v6h-6"/></svg></button>
+                        <button id="export-analytics" class="btn btn-icon" type="button" data-i18n-title="exportData" data-i18n-aria-label="exportData"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg></button>
+                        <button id="clear-analytics" class="btn btn-icon" type="button" data-i18n-title="clearData" data-i18n-aria-label="clearData"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg></button>
+                        <button id="close-analytics" class="btn btn-icon" type="button" data-i18n-title="close" data-i18n-aria-label="close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
                     </div>
                 </div>
                 
@@ -30,37 +32,37 @@ export class AnalyticsPanel {
                     <div class="analytics-grid">
                         <!-- Session Info -->
                         <div class="analytics-card">
-                            <h4>🕒 Текущая сессия</h4>
+                            <h4 data-i18n="session"></h4>
                             <div id="session-stats" class="stats-content"></div>
                         </div>
                         
                         <!-- Editing Stats -->
                         <div class="analytics-card">
-                            <h4>✏️ Редактирование</h4>
+                            <h4 data-i18n="editing"></h4>
                             <div id="editing-stats" class="stats-content"></div>
                         </div>
                         
                         <!-- Popular Functions -->
                         <div class="analytics-card">
-                            <h4>🔥 Популярные функции</h4>
+                            <h4 data-i18n="popularActions"></h4>
                             <div id="functions-stats" class="stats-content"></div>
                         </div>
                         
                         <!-- Markdown Usage -->
                         <div class="analytics-card">
-                            <h4>📝 Использование Markdown</h4>
+                            <h4 data-i18n="markdownUsage"></h4>
                             <div id="markdown-stats" class="stats-content"></div>
                         </div>
                         
                         <!-- Export/Import -->
                         <div class="analytics-card">
-                            <h4>💾 Экспорт/Импорт</h4>
+                            <h4 data-i18n="files"></h4>
                             <div id="export-stats" class="stats-content"></div>
                         </div>
                         
                         <!-- Real-time Chart -->
                         <div class="analytics-card full-width">
-                            <h4>📈 Активность в реальном времени</h4>
+                            <h4 data-i18n="timeline"></h4>
                             <div id="activity-chart" class="chart-container"></div>
                         </div>
                     </div>
@@ -78,6 +80,7 @@ export class AnalyticsPanel {
             document.body.appendChild(panel);
             this.setupEventListeners();
         }
+        translatePage(document.getElementById('analytics-panel'));
         
         const panel = document.getElementById('analytics-panel');
         panel.classList.remove('hidden');
@@ -120,7 +123,7 @@ export class AnalyticsPanel {
         
         // Clear button
         panel.querySelector('#clear-analytics').addEventListener('click', () => {
-            if (confirm('Вы уверены, что хотите очистить все данные аналитики?')) {
+            if (confirm(t('clearDataConfirm'))) {
                 this.analytics.clearData();
                 this.updateDisplay();
                 this.analytics.trackFunctionUsage('analytics_clear');
@@ -154,19 +157,19 @@ export class AnalyticsPanel {
         
         container.innerHTML = `
             <div class="stat-item">
-                <span class="stat-label">Длительность:</span>
+                <span class="stat-label">${t('duration')}</span>
                 <span class="stat-value">${session.duration}</span>
             </div>
             <div class="stat-item">
-                <span class="stat-label">Активное время:</span>
+                <span class="stat-label">${t('activeTime')}</span>
                 <span class="stat-value">${session.activeTime}</span>
             </div>
             <div class="stat-item">
-                <span class="stat-label">Активность:</span>
+                <span class="stat-label">${t('activity')}</span>
                 <span class="stat-value">${session.activePercentage}%</span>
             </div>
             <div class="stat-item">
-                <span class="stat-label">События:</span>
+                <span class="stat-label">${t('events')}</span>
                 <span class="stat-value">${session.eventsCount}</span>
             </div>
         `;
@@ -179,15 +182,15 @@ export class AnalyticsPanel {
         
         container.innerHTML = `
             <div class="stat-item">
-                <span class="stat-label">Набрано символов:</span>
+                <span class="stat-label">${t('typed')}</span>
                 <span class="stat-value">${editing.charactersTyped.toLocaleString()}</span>
             </div>
             <div class="stat-item">
-                <span class="stat-label">Удалено символов:</span>
+                <span class="stat-label">${t('deleted')}</span>
                 <span class="stat-value">${editing.charactersDeleted.toLocaleString()}</span>
             </div>
             <div class="stat-item">
-                <span class="stat-label">Итого символов:</span>
+                <span class="stat-label">${t('net')}</span>
                 <span class="stat-value">${editing.netCharacters.toLocaleString()}</span>
             </div>
         `;
@@ -199,7 +202,7 @@ export class AnalyticsPanel {
         if (!container) return;
         
         if (functions.length === 0) {
-            container.innerHTML = '<div class="no-data">Нет данных</div>';
+            container.innerHTML = `<div class="no-data">${t('noData')}</div>`;
             return;
         }
         
@@ -224,7 +227,7 @@ export class AnalyticsPanel {
         if (!container) return;
         
         if (markdownUsage.length === 0) {
-            container.innerHTML = '<div class="no-data">Нет данных</div>';
+            container.innerHTML = `<div class="no-data">${t('noData')}</div>`;
             return;
         }
         
@@ -246,15 +249,15 @@ export class AnalyticsPanel {
         
         container.innerHTML = `
             <div class="stat-item">
-                <span class="stat-label">Экспорт .md:</span>
+                <span class="stat-label">${t('exportMdCount')}</span>
                 <span class="stat-value">${usage.exports.md || 0}</span>
             </div>
             <div class="stat-item">
-                <span class="stat-label">Экспорт .html:</span>
+                <span class="stat-label">${t('exportHtmlCount')}</span>
                 <span class="stat-value">${usage.exports.html || 0}</span>
             </div>
             <div class="stat-item">
-                <span class="stat-label">Импорт файлов:</span>
+                <span class="stat-label">${t('importCount')}</span>
                 <span class="stat-value">${usage.imports || 0}</span>
             </div>
         `;
@@ -268,7 +271,7 @@ export class AnalyticsPanel {
         const events = this.analytics.events.slice(-20); // Last 20 events
         
         if (events.length === 0) {
-            container.innerHTML = '<div class="no-data">Нет данных активности</div>';
+            container.innerHTML = `<div class="no-data">${t('noData')}</div>`;
             return;
         }
         
@@ -284,55 +287,58 @@ export class AnalyticsPanel {
         `;
     }
 
-    // Format function names for display
+    // Names for people instead of the internal ones
     formatFunctionName(name) {
-        const names = {
-            'export_md': '📄 Экспорт MD',
-            'export_html': '🌐 Экспорт HTML',
-            'import': '📁 Импорт',
-            'theme_change': '🎨 Смена темы',
-            'settings_change': '⚙️ Настройки',
-            'analytics_refresh': '🔄 Обновление аналитики',
-            'analytics_export': '📤 Экспорт аналитики',
-            'analytics_clear': '🗑️ Очистка аналитики'
+        const keys = {
+            export_md: 'fnExportMd',
+            export_html: 'fnExportHtml',
+            import: 'fnImport',
+            theme_change: 'fnTheme',
+            settings_change: 'fnSettings',
+            settings_reset: 'fnReset',
+            analytics_open: 'fnAnalytics',
+            analytics_hotkey: 'fnAnalytics',
+            analytics_refresh: 'refresh',
+            analytics_export: 'exportData',
+            analytics_clear: 'clearData',
         };
-        return names[name] || name;
+        return keys[name] ? t(keys[name]) : name;
     }
 
-    // Format Markdown element names
     formatMarkdownElement(element) {
-        const names = {
-            'headers': '📋 Заголовки',
-            'bold': '🔤 Жирный текст',
-            'italic': '📝 Курсив',
-            'code_inline': '💻 Inline код',
-            'code_blocks': '📦 Блоки кода',
-            'links': '🔗 Ссылки',
-            'images': '🖼️ Изображения',
-            'lists': '📋 Списки',
-            'ordered_lists': '🔢 Нумерованные списки',
-            'tasks': '✅ Задачи',
-            'tables': '📊 Таблицы',
-            'blockquotes': '💬 Цитаты',
-            'horizontal_rules': '➖ Разделители'
+        const keys = {
+            headers: 'headings',
+            bold: 'elBold',
+            italic: 'elItalic',
+            code_inline: 'elInlineCode',
+            code_blocks: 'elCodeBlocks',
+            links: 'links',
+            images: 'images',
+            lists: 'lists',
+            ordered_lists: 'elOrdered',
+            tasks: 'tasks',
+            tables: 'elTables',
+            blockquotes: 'quotes',
+            horizontal_rules: 'elRules',
         };
-        return names[element] || element;
+        return keys[element] ? t(keys[element]) : element;
     }
 
-    // Format event types
     formatEventType(type) {
-        const types = {
-            'session_start': '🚀 Старт',
-            'content_changed': '✏️ Редактирование',
-            'function_used': '🔧 Функция',
-            'export': '📤 Экспорт',
-            'import': '📥 Импорт',
-            'theme_changed': '🎨 Тема',
-            'setting_changed': '⚙️ Настройка',
-            'user_inactive': '😴 Неактивен',
-            'user_active': '⚡ Активен'
+        const keys = {
+            session_start: 'evStart',
+            session_resume: 'evActive',
+            session_pause: 'evIdle',
+            content_changed: 'evEdit',
+            function_used: 'evFunction',
+            export: 'evExport',
+            import: 'evImport',
+            theme_changed: 'evTheme',
+            setting_changed: 'evSetting',
+            user_inactive: 'evIdle',
+            user_active: 'evActive',
         };
-        return types[type] || type;
+        return keys[type] ? t(keys[type]) : type;
     }
 
     // Export analytics data

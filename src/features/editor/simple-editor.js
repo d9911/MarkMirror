@@ -23,7 +23,7 @@ export class SimpleEditor {
         // Create textarea element
         this.textarea = document.createElement('textarea');
         this.textarea.className = 'simple-editor';
-        this.textarea.placeholder = 'Начните вводить Markdown...';
+        this.textarea.placeholder = 'Markdown…';
         this.textarea.value = this.options.initialContent || '';
         
         // Apply styles
@@ -49,7 +49,7 @@ export class SimpleEditor {
             resize: none;
             padding: 1rem;
             font-family: var(--font-family-mono);
-            font-size: 14px;
+            font-size: 0.875rem;
             line-height: 1.6;
             background-color: var(--editor-bg);
             color: var(--editor-text);

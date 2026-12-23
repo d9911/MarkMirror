@@ -1,6 +1,8 @@
 // PWA Manager for MarkMirror Mobile
 // Handles service worker registration, installation prompts, and PWA features
 
+import { t } from '../../shared/i18n/index.js';
+
 export class PWAManager {
     constructor() {
         this.deferredPrompt = null;
@@ -31,11 +33,6 @@ export class PWAManager {
                           document.referrer.includes('android-app://') ||
                           window.matchMedia('(display-mode: minimal-ui)').matches;
         
-        console.log('📱 PWA Status:', {
-            isInstalled: this.isInstalled,
-            isStandalone: this.isStandalone,
-            displayMode: this.getDisplayMode()
-        });
         
         // Update UI based on installation status
         this.updateInstallUI();
@@ -53,7 +50,6 @@ export class PWAManager {
     setupInstallPrompt() {
         // Listen for beforeinstallprompt event
         window.addEventListener('beforeinstallprompt', (e) => {
-            console.log('📲 PWA: Install prompt available');
             
             // Prevent the mini-infobar from appearing on mobile
             e.preventDefault();
@@ -67,7 +63,6 @@ export class PWAManager {
 
         // Listen for app installed event
         window.addEventListener('appinstalled', (e) => {
-            console.log('✅ PWA: App installed successfully');
             this.isInstalled = true;
             this.hideInstallButton();
             this.showInstallSuccessMessage();
@@ -83,7 +78,6 @@ export class PWAManager {
     async registerServiceWorker() {
         if ('serviceWorker' in navigator) {
             try {
-                console.log('🔧 PWA: Registering service worker...');
                 
                 const registration = await navigator.serviceWorker.register('./sw.js', {
                     scope: './'
@@ -91,20 +85,18 @@ export class PWAManager {
                 
                 this.serviceWorker = registration;
                 
-                console.log('✅ PWA: Service worker registered:', registration.scope);
                 
                 // Listen for updates
                 registration.addEventListener('updatefound', () => {
-                    console.log('🔄 PWA: Service worker update found');
                     this.handleServiceWorkerUpdate(registration);
                 });
                 
                 return registration;
             } catch (error) {
-                console.error('❌ PWA: Service worker registration failed:', error);
+                console.error('PWA: Service worker registration failed:', error);
             }
         } else {
-            console.warn('⚠️ PWA: Service workers not supported');
+            console.warn('⚠PWA: Service workers not supported');
         }
     }
 
@@ -141,7 +133,6 @@ export class PWAManager {
         const action = urlParams.get('action');
         
         if (action) {
-            console.log('🚀 PWA: Handling shortcut action:', action);
             
             // Wait for app to be ready
             setTimeout(() => {
@@ -182,14 +173,11 @@ export class PWAManager {
         if (!installBtn) {
             installBtn = document.createElement('button');
             installBtn.id = 'pwa-install-btn';
-            installBtn.className = 'btn btn-secondary pwa-install-btn';
-            const installText = {
-                ru: ['📱 Установить приложение', 'Установить MarkMirror как приложение'],
-                en: ['📱 Install app', 'Install MarkMirror as an app'],
-                es: ['📱 Instalar app', 'Instalar MarkMirror como aplicación']
-            }[window.markMirrorI18n?.language] || ['📱 Установить приложение', 'Установить MarkMirror как приложение'];
-            installBtn.textContent = installText[0];
-            installBtn.title = installText[1];
+            installBtn.className = 'btn pwa-install-btn';
+            installBtn.dataset.i18n = 'install';
+            installBtn.dataset.i18nTitle = 'installTitle';
+            installBtn.textContent = t('install');
+            installBtn.title = t('installTitle');
             
             // Add to header controls
             const headerRight = document.querySelector('.header-right .controls');
@@ -213,7 +201,7 @@ export class PWAManager {
     // Prompt user to install app
     async promptInstall() {
         if (!this.deferredPrompt) {
-            console.warn('⚠️ PWA: No install prompt available');
+            console.warn('⚠PWA: No install prompt available');
             return;
         }
         
@@ -224,7 +212,6 @@ export class PWAManager {
             // Wait for user response
             const { outcome } = await this.deferredPrompt.userChoice;
             
-            console.log('📲 PWA: Install prompt result:', outcome);
             
             // Track user choice
             if (window.app && window.app.analytics) {
@@ -238,14 +225,14 @@ export class PWAManager {
                 this.hideInstallButton();
             }
         } catch (error) {
-            console.error('❌ PWA: Install prompt failed:', error);
+            console.error('PWA: Install prompt failed:', error);
         }
     }
 
     // Show install success message
     showInstallSuccessMessage() {
         if (window.app && window.app.showMessage) {
-            window.app.showMessage('🎉 MarkMirror успешно установлен!', 'success');
+            window.app.showMessage(t('installed'));
         }
     }
 
@@ -255,9 +242,9 @@ export class PWAManager {
         notification.className = 'pwa-update-notification';
         notification.innerHTML = `
             <div class="update-content">
-                <span>🔄 Доступно обновление MarkMirror</span>
-                <button id="update-app-btn" class="btn btn-small">Обновить</button>
-                <button id="dismiss-update-btn" class="btn btn-small btn-secondary">Позже</button>
+                <span>${t('updateReady')}</span>
+                <button id="update-app-btn" class="btn btn-small">${t('update')}</button>
+                <button id="dismiss-update-btn" class="btn btn-small btn-secondary">${t('later')}</button>
             </div>
         `;
         
@@ -294,16 +281,6 @@ export class PWAManager {
     updateInstallUI() {
         if (this.isInstalled) {
             this.hideInstallButton();
-            
-            // Add installed indicator to title
-            const title = document.querySelector('.app-title');
-            if (title && !title.querySelector('.pwa-indicator')) {
-                const indicator = document.createElement('span');
-                indicator.className = 'pwa-indicator';
-                indicator.innerHTML = '📱';
-                indicator.title = 'Установленное приложение';
-                title.appendChild(indicator);
-            }
         }
     }
 
@@ -328,10 +305,9 @@ export class PWAManager {
         if ('storage' in navigator && 'persist' in navigator.storage) {
             try {
                 const persistent = await navigator.storage.persist();
-                console.log('💾 PWA: Persistent storage:', persistent);
                 return persistent;
             } catch (error) {
-                console.error('❌ PWA: Failed to request persistent storage:', error);
+                console.error('PWA: Failed to request persistent storage:', error);
                 return false;
             }
         }
@@ -349,7 +325,7 @@ export class PWAManager {
                     percentage: estimate.quota ? (estimate.usage / estimate.quota) * 100 : 0
                 };
             } catch (error) {
-                console.error('❌ PWA: Failed to get storage estimate:', error);
+                console.error('PWA: Failed to get storage estimate:', error);
                 return null;
             }
         }

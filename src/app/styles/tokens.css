@@ -1,0 +1,48 @@
+/* Five colours of glass, one for every element of Markdown. The kaleidoscope reads the --glass-* values;
+   the names without the prefix are their readable versions for text. */
+:root {
+  --glass-ruby: #ff4d6d;
+  --glass-amber: #ffb52e;
+  --glass-leaf: #23c48e;
+  --glass-sky: #3d9bff;
+  --glass-violet: #a96bff;
+
+  --page: #f1edfb;
+  --panel: #ffffff;
+  --well: #e6dff5;
+  --line: #cfc4e8;
+  --edge: #7d6ea6;
+  --ink: #1e1436;
+  --muted: #5a4d7c;
+  --ruby: #bd1a3d;
+  --amber: #855200;
+  --leaf: #08704e;
+  --sky: #125cb8;
+  --violet: #7030cc;
+  --found: #ffb52e;
+
+  --display: 'Unbounded', 'Arial Black', sans-serif;
+  --font: 'Onest', system-ui, sans-serif;
+  --mono: 'Martian Mono', ui-monospace, Menlo, Consolas, monospace;
+  --font-family-mono: var(--mono);
+  --editor-bg: transparent;
+  --editor-text: var(--ink);
+  --side: clamp(0.75rem, 3vw, 3rem);
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --page: #17102b;
+  --panel: #1f1739;
+  --well: #2a204b;
+  --line: #3b2f63;
+  --edge: #8274ab;
+  --ink: #f4f0ff;
+  --muted: #bcb0da;
+  --ruby: #ff7d93;
+  --amber: #ffc04f;
+  --leaf: #45d9a5;
+  --sky: #77b8ff;
+  --violet: #c79dff;
+  color-scheme: dark;
+}

@@ -1,0 +1,21 @@
+.kaleidoscope {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  width: 100%;
+  height: clamp(30rem, 44vw + 9rem, 60rem);
+  pointer-events: none;
+}
+
+@media (max-width: 48rem) {
+  .kaleidoscope {
+    height: calc(56vw + 22rem);
+  }
+}
+
+@media print {
+  .kaleidoscope {
+    display: none;
+  }
+}

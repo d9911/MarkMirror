@@ -4,6 +4,8 @@
 // Note: CodeMirror decorations will be imported dynamically when needed
 // to avoid errors when CodeMirror is not available
 
+import { t } from '../../shared/i18n/index.js';
+
 export class SearchReplace {
     constructor(editor, options = {}) {
         this.editor = editor;
@@ -51,13 +53,10 @@ export class SearchReplace {
     detectEditorType() {
         if (this.editor.view) {
             this.editorType = 'codemirror';
-            console.log('SearchReplace: Detected CodeMirror editor');
         } else if (this.editor.textarea) {
             this.editorType = 'simple';
-            console.log('SearchReplace: Detected SimpleEditor');
         } else {
             this.editorType = 'unknown';
-            console.warn('SearchReplace: Unknown editor type');
         }
     }
 
@@ -356,7 +355,7 @@ export class SearchReplace {
 
     // Show regex validation error
     showRegexError(message) {
-        this.showStatus(`Ошибка в регулярном выражении: ${message}`, 'error');
+        this.showStatus(t('regexError', { message }), 'error');
 
         // Add error styling to search input
         if (this.searchInput) {
@@ -419,13 +418,13 @@ export class SearchReplace {
             // Entering regex mode
             this.showRegexHelp();
             if (this.searchInput) {
-                this.searchInput.placeholder = 'Введите регулярное выражение... (например: \\d+ для чисел)';
+                this.searchInput.placeholder = t('regexPlaceholder');
             }
         } else {
             // Exiting regex mode
             this.clearRegexError();
             if (this.searchInput) {
-                this.searchInput.placeholder = 'Введите текст для поиска...';
+                this.searchInput.placeholder = t('findPlaceholder');
             }
         }
 
@@ -435,7 +434,7 @@ export class SearchReplace {
 
     // Show regex help
     showRegexHelp() {
-        this.showStatus('Режим регулярных выражений активен. Примеры: \\d+ (числа), [a-z]+ (буквы), .* (любой текст)', 'info');
+        this.showStatus(t('regexHelp'), 'info');
     }
 
     // Get option button element
@@ -551,18 +550,17 @@ export class SearchReplace {
                 this.currentMatchIndex = 0;
                 this.highlightCurrentMatch();
                 this.scrollToMatch(0);
+                this.updateResults();
             }
 
             if (matches.length === 0) {
-                this.showStatus('Совпадений не найдено', 'info');
-            } else if (matches.length === 1) {
-                this.showStatus('Найдено 1 совпадение', 'info');
+                this.showStatus(t('noMatches'), 'info');
             } else {
-                this.showStatus(`Найдено ${matches.length} совпадений`, 'info');
+                this.showStatus(t('matchesFound', { count: matches.length }), 'info');
             }
 
         } catch (error) {
-            this.showStatus(`Ошибка поиска: ${error.message}`, 'error');
+            this.showStatus(t('searchError', { message: error.message }), 'error');
         }
     }
 
@@ -608,7 +606,7 @@ export class SearchReplace {
             }
 
         } catch (error) {
-            throw new Error(`Неверное регулярное выражение: ${error.message}`);
+            throw new Error(t('regexError', { message: error.message }));
         }
 
         return matches;
@@ -621,7 +619,7 @@ export class SearchReplace {
         const total = this.matches.length;
         const current = this.currentMatchIndex >= 0 ? this.currentMatchIndex + 1 : 0;
 
-        this.resultsElement.textContent = `${current} из ${total}`;
+        this.resultsElement.textContent = t('matchCount', { current, total });
     }
 
     // Show status message
@@ -653,7 +651,7 @@ export class SearchReplace {
     // Find next match
     findNext() {
         if (this.matches.length === 0) {
-            this.showStatus('Совпадений не найдено', 'info');
+            this.showStatus(t('noMatches'), 'info');
             return;
         }
 
@@ -671,7 +669,7 @@ export class SearchReplace {
     // Find previous match
     findPrevious() {
         if (this.matches.length === 0) {
-            this.showStatus('Совпадений не найдено', 'info');
+            this.showStatus(t('noMatches'), 'info');
             return;
         }
 
@@ -741,9 +739,6 @@ export class SearchReplace {
 
         // Add CSS class to indicate search is active
         this.editor.view.dom.classList.add('search-active');
-
-        // Apply custom highlight color if EditorActions is available
-        this.applyHighlightColor();
     }
 
     highlightCurrentMatchCodeMirror() {
@@ -829,7 +824,7 @@ export class SearchReplace {
     // Replace methods
     replaceCurrent() {
         if (this.currentMatchIndex < 0 || this.currentMatchIndex >= this.matches.length) {
-            this.showStatus('Нет выбранного совпадения для замены', 'error');
+            this.showStatus(t('nothingSelected'), 'error');
             return;
         }
 
@@ -840,7 +835,7 @@ export class SearchReplace {
         const originalContent = this.getEditorContent();
 
         this.performReplace(match, replaceText);
-        this.showStatus(`Заменено "${match.text}" на "${replaceText}"`, 'success');
+        this.showStatus(t('replaced', { from: match.text, to: replaceText }), 'success');
 
         // Store undo information
         this.lastReplaceAction = {
@@ -867,12 +862,12 @@ export class SearchReplace {
     // Replace all matches
     replaceAll() {
         if (this.matches.length === 0) {
-            this.showStatus('Нет совпадений для замены', 'error');
+            this.showStatus(t('nothingSelected'), 'error');
             return;
         }
 
         const matchCount = this.matches.length;
-        const confirmMessage = `Заменить все ${matchCount} совпадений?\n\nЭто действие нельзя отменить.`;
+        const confirmMessage = t('replaceAllConfirm', { count: matchCount });
 
         if (!confirm(confirmMessage)) {
             return;
@@ -904,7 +899,7 @@ export class SearchReplace {
             replacementCount: totalReplacements
         };
 
-        this.showStatus(`Заменено ${totalReplacements} совпадений`, 'success');
+        this.showStatus(t('replacedCount', { count: totalReplacements }), 'success');
 
         // Clear search after replace all
         setTimeout(() => {
@@ -941,9 +936,9 @@ export class SearchReplace {
         if (!this.replaceInput) return;
 
         if (this.options.useRegex) {
-            this.replaceInput.placeholder = 'Замена... (используйте $1, $2 для групп, $& для всего совпадения)';
+            this.replaceInput.placeholder = t('regexReplacePlaceholder');
         } else {
-            this.replaceInput.placeholder = 'Введите текст для замены...';
+            this.replaceInput.placeholder = t('replacePlaceholder');
         }
     }
 
@@ -959,7 +954,8 @@ export class SearchReplace {
         return {
             original: match.text,
             replacement: replaceText,
-            position: `позиция ${match.start}-${match.end}`
+            start: match.start,
+            end: match.end
         };
     }
 
@@ -968,7 +964,7 @@ export class SearchReplace {
         const preview = this.previewReplacement();
         if (preview) {
             this.showStatus(
-                `Заменить "${preview.original}" на "${preview.replacement}" (${preview.position})`,
+                t('replacePreview', { from: preview.original, to: preview.replacement, start: preview.start, end: preview.end }),
                 'info'
             );
         }
@@ -991,7 +987,7 @@ export class SearchReplace {
         const button = document.getElementById('replace-confirm-mode');
         if (button) {
             button.setAttribute('data-active', this.options.confirmReplace.toString());
-            button.textContent = this.options.confirmReplace ? 'Выйти' : 'Подтвердить';
+            button.textContent = t(this.options.confirmReplace ? 'stepByStepExit' : 'stepByStep');
         }
 
         if (this.options.confirmReplace) {
@@ -1003,7 +999,7 @@ export class SearchReplace {
 
     // Start confirm mode
     startConfirmMode() {
-        this.showStatus('Режим подтверждения активен. Просматривайте каждое совпадение.', 'info');
+        this.showStatus(t('stepStarted'), 'info');
 
         // Show confirm mode controls
         const confirmControls = document.getElementById('confirm-mode-controls');
@@ -1052,7 +1048,7 @@ export class SearchReplace {
         const currentState = this.confirmModeState;
         if (currentState && currentState.replacedCount > 0) {
             this.showStatus(
-                `Режим подтверждения завершен. Заменено: ${currentState.replacedCount}, пропущено: ${currentState.skippedCount}`,
+                t('stepResult', { replaced: currentState.replacedCount, skipped: currentState.skippedCount }),
                 'success'
             );
         }
@@ -1071,56 +1067,41 @@ export class SearchReplace {
         const preview = this.previewReplacement();
 
         if (preview) {
-            infoElement.innerHTML = `
-                Совпадение ${current} из ${total}:
-                "${preview.original}" → "${preview.replacement}"
-                <br>Заменено: ${this.confirmModeState.replacedCount}, пропущено: ${this.confirmModeState.skippedCount}
-            `;
+            infoElement.textContent = `${current}/${total}: “${preview.original}” → “${preview.replacement}”`;
         }
     }
 
-    // Confirm mode actions
+    // Confirm mode actions. `resumeFrom` is where the next decision starts, so a skipped match is not offered again
+    // and a replacement that contains the searched text is not replaced once more.
     confirmReplaceYes() {
         if (!this.confirmModeState || this.currentMatchIndex < 0) return;
 
-        // Replace current match
         const match = this.matches[this.currentMatchIndex];
         const replaceText = this.getReplaceText(match);
         this.performReplace(match, replaceText);
-
         this.confirmModeState.replacedCount++;
-
-        // Move to next match
-        this.moveToNextConfirmMatch();
+        this.moveToNextConfirmMatch(match.start + replaceText.length);
     }
 
     confirmReplaceNo() {
-        if (!this.confirmModeState) return;
+        if (!this.confirmModeState || this.currentMatchIndex < 0) return;
 
         this.confirmModeState.skippedCount++;
-
-        // Move to next match
-        this.moveToNextConfirmMatch();
+        this.moveToNextConfirmMatch(this.matches[this.currentMatchIndex].end);
     }
 
     confirmReplaceAllRemaining() {
-        if (!this.confirmModeState) return;
+        if (!this.confirmModeState || this.currentMatchIndex < 0) return;
 
-        // Replace all remaining matches
+        // From the end to the start: a replacement does not move the matches before it
         const remainingMatches = this.matches.slice(this.currentMatchIndex);
-        let replacedCount = 0;
-
-        for (const match of remainingMatches) {
-            const replaceText = this.getReplaceText(match);
-            this.performReplace(match, replaceText);
-            replacedCount++;
+        for (const match of remainingMatches.toReversed()) {
+            this.performReplace(match, this.getReplaceText(match));
         }
-
-        this.confirmModeState.replacedCount += replacedCount;
-
-        // End confirm mode
+        this.confirmModeState.replacedCount += remainingMatches.length;
         this.toggleConfirmMode();
-        this.showStatus(`Заменено ${replacedCount} оставшихся совпадений`, 'success');
+        this.performSearch();
+        this.showStatus(t('replacedCount', { count: remainingMatches.length }), 'success');
     }
 
     confirmReplaceStop() {
@@ -1129,127 +1110,31 @@ export class SearchReplace {
     }
 
     // Move to next match in confirm mode
-    moveToNextConfirmMatch() {
-        if (!this.confirmModeState) return;
+    moveToNextConfirmMatch(resumeFrom) {
+        this.performSearch();
+        const next = this.matches.findIndex((match) => match.start >= resumeFrom);
 
-        // Re-perform search to get updated matches after replacement
-        setTimeout(() => {
-            this.performSearch();
-
-            if (this.matches.length === 0) {
-                // No more matches
-                this.toggleConfirmMode();
-                this.showStatus('Все совпадения обработаны', 'success');
-                return;
-            }
-
-            // Update state and move to next match
-            this.confirmModeState.currentIndex++;
-            this.confirmModeState.totalMatches = this.matches.length;
-
-            if (this.currentMatchIndex >= this.matches.length) {
-                this.currentMatchIndex = 0;
-            }
-
-            this.highlightCurrentMatch();
-            this.scrollToMatch(this.currentMatchIndex);
-            this.updateConfirmModeInfo();
-        }, 100);
-    }
-
-    // Debug function for testing
-    debug() {
-        console.log('SearchReplace Debug Info:', {
-            editorType: this.editorType,
-            isSearchActive: this.isSearchActive,
-            searchTerm: this.searchTerm,
-            matches: this.matches.length,
-            currentMatchIndex: this.currentMatchIndex,
-            options: this.options,
-            confirmModeState: this.confirmModeState
-        });
-    }
-
-    // Test function for automated testing
-    test() {
-        console.log('Running SearchReplace tests...');
-
-        // Test basic search
-        this.searchInput.value = 'тест';
-        this.handleSearchInput({ target: this.searchInput });
-
-        setTimeout(() => {
-            console.log(`Basic search test: Found ${this.matches.length} matches for "тест"`);
-
-            // Test regex search
-            this.toggleOption('useRegex');
-            this.searchInput.value = '\\d+';
-            this.handleSearchInput({ target: this.searchInput });
-
-            setTimeout(() => {
-                console.log(`Regex search test: Found ${this.matches.length} matches for "\\d+"`);
-                this.toggleOption('useRegex'); // Turn off regex
-            }, 100);
-        }, 100);
-    }
-
-    // Apply highlight color from EditorActions settings
-    applyHighlightColor() {
-        if (typeof window.EditorActions !== 'undefined') {
-            const highlightColor = window.EditorActions.getHighlightColor();
-            if (highlightColor) {
-                // Create or update CSS custom property for highlight color
-                const style = document.getElementById('search-highlight-style') || document.createElement('style');
-                style.id = 'search-highlight-style';
-                style.textContent = `
-                    .cm-editor.search-active .cm-selectionBackground {
-                        background-color: ${highlightColor}80 !important; /* 50% opacity */
-                    }
-                    .cm-editor.search-active .cm-focused .cm-selectionBackground {
-                        background-color: ${highlightColor}CC !important; /* 80% opacity */
-                    }
-                    .simple-editor.search-active::selection {
-                        background-color: ${highlightColor}80 !important;
-                    }
-                `;
-                if (!style.parentNode) {
-                    document.head.appendChild(style);
-                }
-            }
+        if (next < 0) {
+            const { replacedCount, skippedCount } = this.confirmModeState;
+            const result = { replaced: replacedCount, skipped: skippedCount };
+            this.toggleConfirmMode();
+            this.showStatus(t('stepResult', result), 'success');
+            return;
         }
-    }
 
-    // Expose methods for EditorActions integration
-    openFind() {
-        this.showPanel();
-    }
-
-    openReplace() {
-        this.showPanel(true);
-    }
-
-    findNext() {
-        if (this.matches.length > 0) {
-            this.findNext();
-        }
-    }
-
-    findPrev() {
-        if (this.matches.length > 0) {
-            this.findPrevious();
-        }
+        this.confirmModeState.currentIndex = this.confirmModeState.replacedCount + this.confirmModeState.skippedCount;
+        this.confirmModeState.totalMatches = this.confirmModeState.currentIndex + this.matches.length - next;
+        this.currentMatchIndex = next;
+        this.highlightCurrentMatch();
+        this.scrollToMatch(next);
+        this.updateResults();
+        this.updateConfirmModeInfo();
     }
 
     // Destroy the search and replace instance
     destroy() {
         this.clearHighlights();
         this.hidePanel();
-
-        // Remove custom highlight styles
-        const style = document.getElementById('search-highlight-style');
-        if (style) {
-            style.remove();
-        }
 
         // Remove event listeners
         // Note: In a real implementation, you'd want to store references to bound functions

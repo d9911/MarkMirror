@@ -1,0 +1,300 @@
+.document-stats {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.125rem;
+  padding: 0 2rem 0.75rem 1.25rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.document-stats b {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The colour of an element is the colour of its glass in the kaleidoscope. */
+.glass-dot::before {
+  display: inline-block;
+  width: 0.75em;
+  height: 0.75em;
+  margin-right: 0.375em;
+  background: var(--dot);
+  clip-path: polygon(50% 0, 100% 40%, 80% 100%, 20% 100%, 0 40%);
+  content: '';
+}
+
+.glass-dot.glass-headings {
+  --dot: var(--glass-ruby);
+}
+
+.glass-dot.glass-lists {
+  --dot: var(--glass-amber);
+}
+
+.glass-dot.glass-quotes {
+  --dot: var(--glass-leaf);
+}
+
+.glass-dot.glass-code {
+  --dot: var(--glass-sky);
+}
+
+.glass-dot.glass-links {
+  --dot: var(--glass-violet);
+}
+
+.preview-output {
+  min-height: 0;
+  overflow: auto;
+  outline-offset: -4px;
+  scrollbar-color: var(--edge) transparent;
+  scrollbar-width: thin;
+}
+
+.preview-output.markdown-body {
+  flex: 1.9;
+  padding: 0.5rem 2rem 2rem 1.25rem;
+  border-top: 1px solid var(--line);
+  font-size: calc(1rem * var(--zoom, 1));
+}
+
+.markdown-body--phone {
+  width: 23.4375rem;
+  max-width: 100%;
+  margin-inline: auto;
+  border-inline: 1px solid var(--line);
+}
+
+.source-title {
+  flex: none;
+  padding: 0.5rem 1.25rem;
+  border-top: 1px solid var(--line);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.plain-text {
+  flex: 1;
+  padding: 0 2rem 1.5rem 1.25rem;
+  font-family: var(--mono);
+  font-size: calc(0.8125rem * var(--zoom, 1));
+  font-stretch: 75%;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.plain-text .glass-headings {
+  color: var(--ruby);
+}
+
+.plain-text .glass-lists {
+  color: var(--amber);
+}
+
+.plain-text .glass-quotes {
+  color: var(--leaf);
+}
+
+.plain-text .glass-code {
+  color: var(--sky);
+}
+
+.plain-text .glass-links {
+  color: var(--violet);
+}
+
+.markdown-body {
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+.markdown-body > :first-child {
+  margin-top: 0.5rem;
+}
+
+.markdown-body :is(h1, h2, h3, h4, h5, h6) {
+  margin: 1.6em 0 0.5em;
+  font-weight: 700;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.markdown-body h1 {
+  font-size: 2.125em;
+  letter-spacing: -0.02em;
+}
+
+.markdown-body h2 {
+  font-size: 1.5em;
+  letter-spacing: -0.01em;
+}
+
+.markdown-body h3 {
+  font-size: 1.25em;
+}
+
+.markdown-body :is(h4, h5, h6) {
+  font-size: 1.0625em;
+}
+
+.markdown-body :is(h1, h2, h3, h4, h5, h6) {
+  color: var(--ruby);
+}
+
+.markdown-body :is(p, ul, ol, pre, table, blockquote, details) {
+  margin: 0 0 1em;
+}
+
+.markdown-body :is(ul, ol) {
+  padding-left: 1.5em;
+}
+
+.markdown-body ul {
+  list-style: disc;
+}
+
+.markdown-body li::marker {
+  color: var(--amber);
+  font-weight: 700;
+}
+
+.markdown-body li > :is(ul, ol) {
+  margin-bottom: 0;
+}
+
+.markdown-body .task-list-item {
+  margin-left: -1.5em;
+  list-style: none;
+}
+
+.markdown-body .task-list-item input {
+  width: 1.125em;
+  height: 1.125em;
+  margin: 0 0.375em 0 0;
+  accent-color: var(--amber);
+  vertical-align: -0.15em;
+}
+
+.markdown-body blockquote {
+  padding: 0.75em 1.25em;
+  border-radius: 4px 18px;
+  background: color-mix(in srgb, var(--glass-leaf) 16%, var(--panel));
+}
+
+.markdown-body blockquote p:last-child {
+  margin: 0;
+}
+
+.markdown-body code {
+  padding: 0.15em 0.4em;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--glass-sky) 16%, var(--panel));
+  font: 0.8125em/1.6 var(--mono);
+  font-stretch: 75%;
+}
+
+.markdown-body pre {
+  padding: 1em 1.25em;
+  overflow-x: auto;
+  border-radius: 4px 18px;
+  background: color-mix(in srgb, var(--glass-sky) 12%, var(--panel));
+}
+
+.markdown-body pre code {
+  padding: 0;
+  background: none;
+}
+
+.markdown-body table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+
+.markdown-body :is(th, td) {
+  padding: 0.5em 1em 0.5em 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+.markdown-body a {
+  color: var(--violet);
+}
+
+.markdown-body img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 4px 18px;
+}
+
+.markdown-body hr {
+  height: 2px;
+  margin: 2em 0;
+  border: 0;
+  background: linear-gradient(90deg, var(--glass-ruby), var(--glass-amber), var(--glass-leaf), var(--glass-sky), var(--glass-violet));
+}
+
+.markdown-body summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.markdown-body mark {
+  padding: 0 0.2em;
+  border-radius: 4px;
+  background: var(--glass-amber);
+  color: #1e1436;
+}
+
+.hljs-comment,
+.hljs-quote {
+  color: var(--muted);
+}
+
+.hljs-keyword,
+.hljs-literal,
+.hljs-name,
+.hljs-selector-tag {
+  color: var(--violet);
+}
+
+.hljs-string,
+.hljs-regexp,
+.hljs-addition {
+  color: var(--leaf);
+}
+
+.hljs-number,
+.hljs-attr,
+.hljs-attribute,
+.hljs-symbol {
+  color: var(--amber);
+}
+
+.hljs-title,
+.hljs-built_in,
+.hljs-section {
+  color: var(--sky);
+}
+
+.hljs-deletion,
+.hljs-variable {
+  color: var(--ruby);
+}
+
+@media (max-width: 48rem) {
+  .document-stats {
+    padding: 0 1rem 0.625rem;
+  }
+
+  .preview-output.markdown-body,
+  .plain-text {
+    padding-inline: 1rem;
+  }
+
+  .source-title {
+    padding-inline: 1rem;
+  }
+}

@@ -1,6 +1,8 @@
 // Analytics and Usage Tracking for MarkMirror Mobile
 // Tracks user behavior and document statistics
 
+import { getLanguage } from '../../shared/i18n/index.js';
+
 export class Analytics {
     constructor() {
         this.sessionId = this.generateSessionId();
@@ -351,13 +353,10 @@ export class Analytics {
         const minutes = Math.floor(seconds / 60);
         const hours = Math.floor(minutes / 60);
         
-        if (hours > 0) {
-            return `${hours}ч ${minutes % 60}м`;
-        } else if (minutes > 0) {
-            return `${minutes}м ${seconds % 60}с`;
-        } else {
-            return `${seconds}с`;
-        }
+        const unit = (value, name) => new Intl.NumberFormat(getLanguage(), { style: 'unit', unit: name, unitDisplay: 'narrow' }).format(value);
+        if (hours > 0) return `${unit(hours, 'hour')} ${unit(minutes % 60, 'minute')}`;
+        if (minutes > 0) return `${unit(minutes, 'minute')} ${unit(seconds % 60, 'second')}`;
+        return unit(seconds, 'second');
     }
 
     // Clear all analytics data

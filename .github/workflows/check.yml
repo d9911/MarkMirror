@@ -17,3 +17,5 @@ jobs:
           node-version: 22
       - name: JavaScript syntax and local file references
         run: npm run check
+      - name: Tests
+        run: npm test

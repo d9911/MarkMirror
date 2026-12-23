@@ -4,370 +4,245 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>MarkMirror — Markdown-редактор с живым превью</title>
+    <meta name="description" content="Пишите Markdown и сразу видите его отражение: готовую страницу. Текст остаётся в вашем браузере." />
+    <meta name="author" content="Denis Gutsuliak" />
+    <meta name="theme-color" content="#17102b" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://mark-mirror.d9911.org/" />
 
-    <!-- PWA Meta Tags -->
-    <meta name="description" content="Редактируйте Markdown в двухпанельном интерфейсе с безопасным живым превью и синхронной прокруткой." />
-    <meta name="keywords" content="markdown, editor, preview, pwa, mobile, text, writing" />
-    <meta name="author" content="MarkMirror Team" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="MarkMirror — Markdown-редактор с живым превью" />
+    <meta property="og:description" content="Пишите Markdown и сразу видите его отражение: готовую страницу. Текст остаётся в вашем браузере." />
+    <meta property="og:url" content="https://mark-mirror.d9911.org/" />
+    <meta property="og:image" content="https://mark-mirror.d9911.org/src/img/icon-512x512.png" />
+    <meta property="og:image:alt" content="MarkMirror logo" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="MarkMirror — Markdown-редактор с живым превью" />
+    <meta name="twitter:description" content="Пишите Markdown и сразу видите его отражение: готовую страницу. Текст остаётся в вашем браузере." />
+    <meta name="twitter:image" content="https://mark-mirror.d9911.org/src/img/icon-512x512.png" />
 
-    <!-- PWA Manifest -->
-
-    <!-- Theme Colors -->
-    <meta name="theme-color" content="#080b12" />
-    <meta name="msapplication-TileColor" content="#007bff" />
-    <meta name="msapplication-navbutton-color" content="#007bff" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-
-    <!-- Apple Touch Icons -->
-
-    <!-- Apple Web App -->
-    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <link rel="icon" href="src/img/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="src/img/icon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="192x192" href="src/img/icon-192x192.png" />
+    <link rel="manifest" href="src/manifest.webmanifest" />
+    <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="MarkMirror" />
-
-    <!-- Microsoft Tiles -->
-    <meta name="msapplication-TileImage" content="src/img/icon-144x144.png" />
     <meta name="msapplication-config" content="src/img/browserconfig.xml" />
 
-    <!-- External Libraries -->
-    <!-- CodeMirror 6: one pinned local bundle (tools/codemirror) instead of ~200 CDN modules -->
+    <link rel="stylesheet" href="src/fonts/fonts.css" />
+    <link rel="stylesheet" href="src/app/styles/tokens.css" />
+    <link rel="stylesheet" href="src/app/styles/base.css" />
+    <link rel="stylesheet" href="src/app/styles/layout.css" />
+    <link rel="stylesheet" href="src/features/kaleidoscope/ui/kaleidoscope.css" />
+    <link rel="stylesheet" href="src/features/editor/editor.css" />
+    <link rel="stylesheet" href="src/features/preview/ui/preview.css" />
+    <link rel="stylesheet" href="src/features/search-replace/search-replace.css" />
+    <link rel="stylesheet" href="src/features/analytics/analytics.css" />
+    <link rel="stylesheet" href="src/features/scrollbar/scrollbar.css" />
+
+    <!-- CodeMirror 6 is one pinned bundle built by tools/codemirror -->
     <script type="importmap">
       {
         "imports": {
           "codemirror": "./src/vendor/codemirror.js",
           "@codemirror/state": "./src/vendor/codemirror.js",
           "@codemirror/view": "./src/vendor/codemirror.js",
+          "@codemirror/language": "./src/vendor/codemirror.js",
           "@codemirror/lang-markdown": "./src/vendor/codemirror.js",
-          "@codemirror/theme-one-dark": "./src/vendor/codemirror.js",
-          "@codemirror/autocomplete": "./src/vendor/codemirror.js"
+          "@codemirror/autocomplete": "./src/vendor/codemirror.js",
+          "@lezer/highlight": "./src/vendor/codemirror.js"
         }
       }
     </script>
+    <script defer src="src/vendor/libs/purify.min.js"></script>
+    <script defer src="src/vendor/libs/marked.min.js"></script>
+    <script defer src="src/vendor/highlight/highlight.min.js"></script>
+    <script type="module" src="src/app/main.js"></script>
 
-    <!-- Highlight.js 11.9.0: themes are local (no third-party request before first paint) -->
-    <link rel="stylesheet" href="src/vendor/highlight/default.min.css" />
-    <link rel="stylesheet" href="src/vendor/highlight/github-dark.min.css" media="(prefers-color-scheme: dark)" />
-    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
-
-    <!-- DOMPurify for HTML sanitization -->
-    <script defer src="https://cdn.jsdelivr.net/npm/dompurify@3.0.5/dist/purify.min.js"></script>
-
-    <!-- Marked.js for comparison (optional) -->
-    <script defer src="https://cdn.jsdelivr.net/npm/marked@9.1.6/marked.min.js"></script>
-
-    <!-- Custom Styles -->
-    <link rel="stylesheet" href="src/app/styles/main.css" />
-
-    <!-- Editor Actions Module -->
-    <link rel="stylesheet" href="src/features/editor/editor-actions.css" />
-    <meta name="robots" content="index, follow, max-image-preview:large" />
-    <meta name="color-scheme" content="dark" />
-    <link rel="canonical" href="https://mark-mirror.d9911.org/" />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="MarkMirror — Markdown-редактор с живым превью" />
-    <meta property="og:description" content="Редактируйте Markdown в двухпанельном интерфейсе с безопасным живым превью и синхронной прокруткой." />
-    <meta property="og:url" content="https://mark-mirror.d9911.org/" />
-    <meta property="og:image" content="https://mark-mirror.d9911.org/src/img/icon-512x512.png" />
-    <meta property="og:image:alt" content="MarkMirror logo" />
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="MarkMirror — Markdown-редактор с живым превью" />
-    <meta name="twitter:description" content="Редактируйте Markdown в двухпанельном интерфейсе с безопасным живым превью и синхронной прокруткой." />
-    <meta name="twitter:image" content="https://mark-mirror.d9911.org/src/img/icon-512x512.png" />
-    <link rel="icon" href="src/img/favicon.ico" sizes="any" />
-    <link rel="icon" type="image/png" sizes="32x32" href="src/img/icon-32x32.png" />
-    <link rel="apple-touch-icon" sizes="192x192" href="src/img/icon-192x192.png" />
-    <link rel="manifest" href="src/manifest.webmanifest" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "MarkMirror",
         "url": "https://mark-mirror.d9911.org/",
-        "description": "Редактируйте Markdown в двухпанельном интерфейсе с безопасным живым превью и синхронной прокруткой.",
+        "description": "Пишите Markdown и сразу видите его отражение: готовую страницу. Текст остаётся в вашем браузере.",
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "Any",
         "browserRequirements": "Requires JavaScript. Requires HTML5.",
-        "inLanguage": ["ru"],
+        "inLanguage": ["ru", "en", "es"],
         "isAccessibleForFree": true
       }
     </script>
   </head>
   <body>
-    <a class="skip-link" href="#main-content">Перейти к редактору</a>
-    <!-- Main Container -->
-    <div id="app" class="app">
-      <!-- Header with controls -->
-      <header class="header">
-        <div class="header-left">
-          <h1 class="app-title">MarkMirror Mobile</h1>
-          <div class="file-controls">
-            <input type="file" id="import-file" accept=".md,.txt" style="display: none" />
-            <button id="import-btn" class="btn btn-secondary" title="Импорт .md файла">📁 Импорт</button>
-            <button id="export-md-btn" class="btn btn-secondary" title="Экспорт в .md">💾 .md</button>
-            <button id="export-html-btn" class="btn btn-secondary" title="Экспорт в .html">🌐 .html</button>
-            <button id="clear-btn" class="btn btn-danger" title="Очистить редактор">🗑️ Очистить</button>
-          </div>
-        </div>
+    <a class="skip-link" href="#main-content" data-i18n="skip">Перейти к редактору</a>
+    <canvas class="kaleidoscope" data-kaleidoscope aria-hidden="true"></canvas>
 
-        <div class="header-right">
-          <div class="controls">
-            <div class="language-menu">
-              <button
-                id="language-trigger"
-                class="btn language-trigger"
-                type="button"
-                aria-haspopup="listbox"
-                aria-expanded="false"
-                aria-controls="language-options"
-              >
-                <span id="language-current">RU</span>
-                <svg class="language-chevron" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
-                  <path
-                    d="M10.5832 6.00002L7.99657 8.58669L5.4099 6.00002C5.1499 5.74002 4.7299 5.74002 4.4699 6.00002C4.2099 6.26002 4.2099 6.68002 4.4699 6.94002L7.5299 10C7.7899 10.26 8.2099 10.26 8.4699 10L11.5299 6.94002C11.7899 6.68002 11.7899 6.26002 11.5299 6.00002C11.2699 5.74669 10.8432 5.74002 10.5832 6.00002Z"
-                    fill="currentColor"
-                  />
-                </svg>
-              </button>
-              <div id="language-options" class="language-options" role="listbox" hidden>
-                <button type="button" role="option" data-language="ru"><span>Русский</span><span>RU</span></button>
-                <button type="button" role="option" data-language="en"><span>English</span><span>EN</span></button>
-                <button type="button" role="option" data-language="es"><span>Español</span><span>ES</span></button>
-              </div>
+    <header class="header">
+      <h1 class="app-title">MarkMirror</h1>
+      <div class="header-right">
+        <div class="controls">
+          <div class="language-menu">
+            <button id="language-trigger" class="btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="language-options" data-i18n-aria-label="language">
+              <span id="language-current">RU</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+            </button>
+            <div id="language-options" class="language-options" role="listbox" data-i18n-aria-label="language" hidden>
+              <button type="button" role="option" data-language="ru" lang="ru">Русский</button>
+              <button type="button" role="option" data-language="en" lang="en">English</button>
+              <button type="button" role="option" data-language="es" lang="es">Español</button>
             </div>
-            <!-- Theme toggle -->
-            <button id="theme-toggle" class="btn btn-icon" title="Переключить тему" aria-label="Переключить тему">🌙</button>
+          </div>
+          <button id="theme-toggle" class="btn btn-icon" type="button">
+            <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2" /><path d="M10 2a8 8 0 0 1 0 16Z" fill="currentColor" /></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- The word and its reflection meet on the axis of the mirror -->
+    <div class="mirror" data-mirror-axis aria-hidden="true">
+      <div class="mirror__word"><span>M</span><span>A</span><span>R</span><span>K</span></div>
+      <div class="mirror__word mirror__word--reflected"><span>M</span><span>A</span><span>R</span><span>K</span></div>
+    </div>
+    <p class="lead" data-i18n="lead">Пишите с одной стороны зеркала, с другой появится готовая страница.</p>
+
+    <div class="toolbar">
+      <div class="toolbar__side" role="group" data-i18n-aria-label="fileTools">
+        <input type="file" id="import-file" accept=".md,.txt" hidden />
+        <button id="import-btn" class="btn btn-main" type="button" data-i18n-title="importTitle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V6a1 1 0 0 1 1-1h4l2 2h8a1 1 0 0 1 1 1v2M4 19l2.5-8h15L19 19Z" /></svg><span data-i18n="import">Открыть</span></button>
+        <button id="export-md-btn" class="btn" type="button" data-i18n-title="exportMdTitle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14" /></svg><span>.md</span></button>
+        <button id="export-html-btn" class="btn" type="button" data-i18n-title="exportHtmlTitle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14" /></svg><span>.html</span></button>
+        <button id="clear-btn" class="btn" type="button" data-i18n-title="clearTitle" data-i18n-aria-label="clearTitle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13" /></svg><span data-i18n="clear">Очистить</span></button>
+      </div>
+      <div class="toolbar__side toolbar__side--right" role="toolbar" data-i18n-aria-label="tools">
+        <button id="search-toggle" class="btn btn-icon" type="button" data-i18n-title="search" data-i18n-aria-label="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13Zm4.7-1.8L20 20" /></svg></button>
+        <button id="analytics-toggle" class="btn btn-icon" type="button" data-i18n-title="analytics" data-i18n-aria-label="analytics"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-7M12 20V5M19 20v-10" /></svg></button>
+        <button id="settings-toggle" class="btn btn-icon" type="button" data-i18n-title="settings" data-i18n-aria-label="settings" aria-expanded="false" aria-controls="settings-panel"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10m4 0h2M4 17h2m4 0h10M16 5v4M8 15v4" /></svg></button>
+        <button id="help-toggle" class="btn btn-icon" type="button" data-i18n-title="help" data-i18n-aria-label="help"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9a3 3 0 1 1 4.5 2.6c-1 .6-1.5 1.2-1.5 2.4M12 18v.01" /></svg></button>
+      </div>
+
+      <section id="settings-panel" class="popover settings-panel hidden" aria-labelledby="settings-title">
+        <h2 id="settings-title" data-i18n="settings">Настройки</h2>
+        <label class="setting"><input type="checkbox" id="auto-complete-toggle" /> <span data-i18n="autoComplete"></span></label>
+        <label class="setting"><input type="checkbox" id="sync-scroll-toggle" /> <span data-i18n="syncScroll"></span></label>
+        <label class="setting"><input type="checkbox" id="use-external-parser-toggle" /> <span data-i18n="externalParser"></span></label>
+        <label class="setting"><input type="checkbox" id="embed-styles-toggle" /> <span data-i18n="embedStyles"></span></label>
+        <label class="setting"><input type="checkbox" id="markdown-highlight-toggle" /> <span data-i18n="markdownHighlight"></span></label>
+        <label class="setting"><input type="checkbox" name="actionBarVisible" /> <span data-i18n="showActionBar"></span></label>
+        <label class="setting"><input type="color" name="highlightColor" value="#ffb52e" /> <span data-i18n="highlightColor"></span></label>
+        <div class="setting setting--range">
+          <label for="preview-zoom" data-i18n="previewZoom"></label>
+          <output id="zoom-value" for="preview-zoom">100%</output>
+          <input type="range" id="preview-zoom" min="50" max="200" value="100" step="25" />
+        </div>
+        <button id="reset-settings" class="btn" type="button" data-i18n="resetSettings"></button>
+      </section>
+
+      <search id="search-panel" class="popover search-panel hidden" aria-labelledby="search-title">
+        <div class="popover__head">
+          <h2 id="search-title" data-i18n="search">Поиск и замена</h2>
+          <button id="search-close" class="btn btn-icon" type="button" data-i18n-title="close" data-i18n-aria-label="close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
+        </div>
+        <div class="search-group">
+          <label for="search-input" data-i18n="find"></label>
+          <div class="search-row">
+            <input type="text" id="search-input" class="search-field" autocomplete="off" spellcheck="false" data-i18n-placeholder="findPlaceholder" />
+            <button id="search-regex-toggle" class="btn btn-option" type="button" data-i18n-title="regex" data-i18n-aria-label="regex" data-active="false">.*</button>
+            <button id="search-case-toggle" class="btn btn-option" type="button" data-i18n-title="matchCase" data-i18n-aria-label="matchCase" data-active="false">Aa</button>
+            <button id="search-whole-word-toggle" class="btn btn-option" type="button" data-i18n-title="wholeWord" data-i18n-aria-label="wholeWord" data-active="false">ab</button>
           </div>
         </div>
-        <div class="utility-controls" role="toolbar" aria-label="Инструменты редактора">
-          <button id="settings-toggle" class="btn btn-icon" title="Настройки" aria-label="Открыть настройки">⚙️</button>
-          <button id="analytics-toggle" class="btn btn-icon" title="Аналитика" aria-label="Открыть аналитику">📊</button>
-          <button id="search-toggle" class="btn btn-icon" title="Поиск и замена (Ctrl+F)" aria-label="Открыть поиск и замену">🔍</button>
-          <button id="help-toggle" class="btn btn-icon" title="Справка" aria-label="Открыть справку">❓</button>
+        <div class="search-group">
+          <label for="replace-input" data-i18n="replaceWith"></label>
+          <input type="text" id="replace-input" class="search-field" autocomplete="off" spellcheck="false" data-i18n-placeholder="replacePlaceholder" />
         </div>
-      </header>
-
-      <!-- Settings Panel -->
-      <section id="settings-panel" class="settings-panel hidden" aria-labelledby="settings-title">
-        <div class="settings-content">
-          <h2 id="settings-title">Настройки</h2>
-
-          <div class="setting-group">
-            <label>
-              <input type="checkbox" id="auto-complete-toggle" checked />
-              Автодополнение Markdown
-            </label>
+        <div class="search-row">
+          <button id="search-prev" class="btn btn-icon" type="button" data-i18n-title="previousMatch" data-i18n-aria-label="previousMatch"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6" /></svg></button>
+          <button id="search-next" class="btn btn-icon" type="button" data-i18n-title="nextMatch" data-i18n-aria-label="nextMatch"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></button>
+          <span id="search-results" class="search-results">0 / 0</span>
+        </div>
+        <div class="search-actions">
+          <button id="replace-current" class="btn btn-main" type="button" data-i18n="replace"></button>
+          <button id="replace-all" class="btn" type="button" data-i18n="replaceAll"></button>
+          <button id="replace-confirm-mode" class="btn" type="button" data-i18n="stepByStep"></button>
+        </div>
+        <div id="confirm-mode-controls" class="confirm-mode-controls hidden">
+          <p id="confirm-current-match" class="confirm-match-info"></p>
+          <div class="confirm-actions">
+            <button id="confirm-replace-yes" class="btn btn-main" type="button" data-i18n="yes"></button>
+            <button id="confirm-replace-no" class="btn" type="button" data-i18n="no"></button>
+            <button id="confirm-replace-all-remaining" class="btn" type="button" data-i18n="allRemaining"></button>
+            <button id="confirm-replace-stop" class="btn" type="button" data-i18n="stop"></button>
           </div>
+        </div>
+        <p id="search-status" class="search-status hidden" role="status"></p>
+        <details class="search-shortcuts">
+          <summary data-i18n="shortcuts"></summary>
+          <dl>
+            <div><dt><kbd>Ctrl + F</kbd></dt><dd data-i18n="shortcutFind"></dd></div>
+            <div><dt><kbd>Ctrl + H</kbd></dt><dd data-i18n="shortcutReplace"></dd></div>
+            <div><dt><kbd>F3</kbd> <kbd>Ctrl + G</kbd></dt><dd data-i18n="nextMatch"></dd></div>
+            <div><dt><kbd>Shift + F3</kbd></dt><dd data-i18n="previousMatch"></dd></div>
+            <div><dt><kbd>Ctrl + Enter</kbd></dt><dd data-i18n="shortcutReplaceCurrent"></dd></div>
+            <div><dt><kbd>Alt + R</kbd></dt><dd data-i18n="regex"></dd></div>
+            <div><dt><kbd>Alt + C</kbd></dt><dd data-i18n="matchCase"></dd></div>
+            <div><dt><kbd>Alt + W</kbd></dt><dd data-i18n="wholeWord"></dd></div>
+            <div><dt><kbd>Esc</kbd></dt><dd data-i18n="close"></dd></div>
+          </dl>
+        </details>
+      </search>
+    </div>
 
-          <div class="setting-group">
-            <label>
-              <input type="checkbox" id="sync-scroll-toggle" />
-              Синхронная прокрутка
-            </label>
-          </div>
+    <main class="main-content" id="main-content" data-side="editor" tabindex="-1">
+      <div class="mobile-tabs" role="group" data-i18n-aria-label="tools">
+        <button class="tab-btn" type="button" data-tab="editor" aria-pressed="true" data-i18n="editor">Редактор</button>
+        <button class="tab-btn" type="button" data-tab="preview" aria-pressed="false" data-i18n="preview">Превью</button>
+      </div>
 
-          <div class="setting-group">
-            <label>
-              <input type="checkbox" id="use-external-parser-toggle" />
-              Использовать внешний парсер (Marked.js)
-            </label>
-          </div>
-
-          <div class="setting-group">
-            <label>
-              <input type="checkbox" id="embed-styles-toggle" checked />
-              Встраивать стили при экспорте HTML
-            </label>
-          </div>
-
-          <div class="setting-group">
-            <label>
-              <input type="checkbox" id="markdown-highlight-toggle" checked />
-              Подсветка Markdown в Plain Text
-            </label>
-          </div>
-
-          <div class="setting-group">
-            <label>
-              <input type="checkbox" name="actionBarVisible" checked />
-              Показывать панель действий
-            </label>
-          </div>
-
-          <div class="setting-group">
-            <label for="highlight-color">Цвет подсветки поиска:</label>
-            <input type="color" id="highlight-color" name="highlightColor" value="#ffeb3b" />
-          </div>
-
-          <div class="setting-group">
-            <label for="preview-zoom">Масштаб превью:</label>
-            <input type="range" id="preview-zoom" min="50" max="200" value="100" step="25" />
-            <span id="zoom-value">100%</span>
-          </div>
-
-          <div class="setting-group">
-            <button id="reset-settings" class="btn btn-danger" title="Сбросить все настройки к значениям по умолчанию">🔄 Сбросить настройки</button>
-          </div>
+      <section class="panel editor-panel" aria-labelledby="editor-title">
+        <div class="panel-header">
+          <h2 id="editor-title" data-i18n="editorTitle">Markdown</h2>
+          <span id="char-count" class="char-count"></span>
+        </div>
+        <div id="editor-container" class="editor-container"></div>
+        <div id="editor-actions" class="editor-actions-bar" hidden>
+          <button class="btn paste-btn" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6v3H9zM9 5H6v15h12V5h-3" /></svg><span data-i18n="paste"></span></button>
+          <button class="btn copy-btn" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9h11v11H9zM15 9V4H4v11h5" /></svg><span data-i18n="copy"></span></button>
+          <button class="btn clear-btn" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 15 8-9 6 6-7 8H8zM12 20h8" /></svg><span data-i18n="erase"></span></button>
         </div>
       </section>
 
-      <!-- Search and Replace Panel -->
-      <search id="search-panel" class="search-panel hidden" aria-labelledby="search-title">
-        <div class="search-content">
-          <div class="search-header">
-            <h2 id="search-title">Поиск и замена</h2>
-            <button id="search-close" class="btn btn-icon" title="Закрыть">✕</button>
-          </div>
-
-          <div class="search-form">
-            <!-- Search input -->
-            <div class="search-group">
-              <label for="search-input">Найти:</label>
-              <div class="search-input-container">
-                <input type="text" id="search-input" class="search-field" placeholder="Введите текст для поиска..." />
-                <div class="search-options">
-                  <button id="search-regex-toggle" class="btn btn-option" title="Регулярные выражения" data-active="false">.*</button>
-                  <button id="search-case-toggle" class="btn btn-option" title="Учитывать регистр" data-active="false">Aa</button>
-                  <button id="search-whole-word-toggle" class="btn btn-option" title="Целые слова" data-active="false">Ab</button>
-                </div>
-              </div>
-            </div>
-
-            <!-- Replace input -->
-            <div class="search-group">
-              <label for="replace-input">Заменить на:</label>
-              <input type="text" id="replace-input" class="search-field" placeholder="Введите текст для замены..." />
-            </div>
-
-            <!-- Search controls -->
-            <div class="search-controls">
-              <div class="search-navigation">
-                <button id="search-prev" class="btn btn-secondary" title="Предыдущее совпадение (Shift+F3)">↑</button>
-                <button id="search-next" class="btn btn-secondary" title="Следующее совпадение (F3)">↓</button>
-                <span id="search-results" class="search-results">0 из 0</span>
-              </div>
-
-              <div class="search-actions">
-                <button id="replace-current" class="btn btn-primary" title="Заменить текущее">Заменить</button>
-                <button id="replace-all" class="btn btn-primary" title="Заменить все">Заменить все</button>
-                <button id="replace-confirm-mode" class="btn btn-secondary" title="Режим подтверждения">Подтвердить</button>
-              </div>
-
-              <!-- Confirm mode controls (hidden by default) -->
-              <div id="confirm-mode-controls" class="confirm-mode-controls hidden">
-                <div class="confirm-actions">
-                  <button id="confirm-replace-yes" class="btn btn-success" title="Заменить это совпадение">Да</button>
-                  <button id="confirm-replace-no" class="btn btn-secondary" title="Пропустить это совпадение">Нет</button>
-                  <button id="confirm-replace-all-remaining" class="btn btn-warning" title="Заменить все оставшиеся">Все</button>
-                  <button id="confirm-replace-stop" class="btn btn-danger" title="Остановить замену">Стоп</button>
-                </div>
-                <div class="confirm-info">
-                  <span id="confirm-current-match" class="confirm-match-info"></span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Search status -->
-            <div id="search-status" class="search-status hidden" role="status" aria-live="polite"></div>
-
-            <!-- Keyboard shortcuts help -->
-            <div class="search-shortcuts">
-              <details>
-                <summary>Клавиатурные сочетания</summary>
-                <div class="shortcuts-list">
-                  <div><kbd>Ctrl+F</kbd> - Открыть поиск</div>
-                  <div><kbd>Ctrl+H</kbd> - Открыть поиск и замену</div>
-                  <div><kbd>F3</kbd> / <kbd>Ctrl+G</kbd> - Следующее совпадение</div>
-                  <div><kbd>Shift+F3</kbd> / <kbd>Ctrl+Shift+G</kbd> - Предыдущее совпадение</div>
-                  <div><kbd>Ctrl+Enter</kbd> - Заменить и найти следующее</div>
-                  <div><kbd>Ctrl+Shift+Enter</kbd> - Заменить все</div>
-                  <div><kbd>Alt+R</kbd> - Переключить регулярные выражения</div>
-                  <div><kbd>Alt+C</kbd> - Переключить учет регистра</div>
-                  <div><kbd>Alt+W</kbd> - Переключить целые слова</div>
-                  <div><kbd>Escape</kbd> - Закрыть панель</div>
-                </div>
-              </details>
-            </div>
-          </div>
+      <section class="panel preview-panel" aria-labelledby="preview-title">
+        <div class="panel-header">
+          <h2 id="preview-title" data-i18n="previewTitle">Отражение</h2>
+          <button id="preview-mode-toggle" class="btn btn-small" type="button" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm3 15h2" /></svg><span data-i18n="phoneWidth"></span></button>
         </div>
-      </search>
+        <ul id="document-stats" class="document-stats"></ul>
+        <div id="html-output" class="preview-output markdown-body" role="region" tabindex="0" data-i18n-aria-label="page"></div>
+        <h3 id="source-title" class="source-title" data-i18n="source">Исходный текст</h3>
+        <div id="plain-text-output" class="preview-output plain-text" role="region" tabindex="0" aria-labelledby="source-title"></div>
+      </section>
+    </main>
 
-      <!-- Main Content Area -->
-      <main class="main-content" id="main-content" tabindex="-1">
-        <!-- Mobile Tab Navigation (visible on small screens) -->
-        <div class="mobile-tabs">
-          <button class="tab-btn active" data-tab="editor">Редактор</button>
-          <button class="tab-btn" data-tab="preview">Превью</button>
-        </div>
-
-        <!-- Editor Panel -->
-        <section class="editor-panel panel" aria-labelledby="editor-title">
-          <div class="panel-header">
-            <h2 id="editor-title">Markdown Редактор</h2>
-            <div class="panel-controls">
-              <span id="char-count" class="char-count">0 символов</span>
-            </div>
-          </div>
-          <div id="editor-container" class="editor-container"></div>
-        </section>
-
-        <!-- Preview Panel -->
-        <section class="preview-panel panel" aria-labelledby="preview-title">
-          <div class="panel-header">
-            <h2 id="preview-title">Превью</h2>
-            <div class="panel-controls">
-              <button id="preview-mode-toggle" class="btn btn-small" title="Переключить режим превью">📱 Мобильный вид</button>
-            </div>
-          </div>
-
-          <!-- Preview Content -->
-          <div class="preview-content">
-            <!-- Plain Text Preview (Top) -->
-            <section class="preview-section plain-text-preview">
-              <div class="preview-section-header">
-                <h3>📝 Plain Text + Статистика</h3>
-              </div>
-              <div id="plain-text-output" class="preview-output"></div>
-            </section>
-
-            <!-- HTML Preview (Bottom) -->
-            <section class="preview-section html-preview">
-              <div class="preview-section-header">
-                <h3>HTML Рендер</h3>
-              </div>
-              <div id="html-output" class="preview-output markdown-body"></div>
-            </section>
-          </div>
-        </section>
-      </main>
-
-      <footer class="app-footer">
-        <span><time datetime="2025">2025</time>–<time datetime="2026" data-current-year>2026</time></span>
-        <img src="src/img/icon-32x32.png" width="24" height="24" alt="" />
-        <a href="https://d9911.org/" rel="author">Denis Gutsuliak</a>
-      </footer>
-
-      <!-- Help Modal -->
-      <dialog id="help-modal" class="modal" aria-labelledby="help-title">
-        <div class="modal-content">
-          <div class="modal-header">
-            <h2 id="help-title">Справка по Markdown</h2>
-            <button id="close-help" class="btn btn-icon" aria-label="Закрыть справку">✕</button>
-          </div>
-          <div class="modal-body">
-            <div id="help-content" class="help-content">
-              <!-- Help content will be loaded here -->
-            </div>
-          </div>
-        </div>
-      </dialog>
-
-      <!-- Loading indicator -->
-      <div id="loading" class="loading hidden">
-        <div class="spinner"></div>
-        <span>Загрузка...</span>
+    <footer class="app-footer">
+      <p><time datetime="2025">2025</time>–<time datetime="2026" data-current-year>2026</time></p>
+      <div class="design-prompt">
+        <div class="design-spot" data-design-spot aria-hidden="true"><img src="src/img/icon-48x48.png" width="28" height="28" alt="" draggable="false" /></div>
+        <p class="design-prompt__status" data-design-status role="status"></p>
       </div>
-    </div>
+      <a href="https://d9911.org/" rel="author">Denis Gutsuliak</a>
+    </footer>
 
-    <!-- Scripts -->
-    <script type="module" src="src/app/main.js"></script>
+    <dialog id="help-modal" class="modal" aria-labelledby="help-title">
+      <div class="popover__head">
+        <h2 id="help-title" data-i18n="helpTitle">Справка</h2>
+        <button id="close-help" class="btn btn-icon" type="button" data-i18n-title="close" data-i18n-aria-label="close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
+      </div>
+      <div id="help-content" class="markdown-body"></div>
+    </dialog>
+
+    <div class="prism-scrollbar" data-prism-scrollbar aria-hidden="true" hidden><div class="prism" data-prism></div></div>
   </body>
 </html>

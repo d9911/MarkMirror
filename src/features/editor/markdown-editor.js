@@ -4,8 +4,26 @@ import { basicSetup } from 'codemirror';
 import { EditorView, keymap } from '@codemirror/view';
 import { Compartment, EditorState } from '@codemirror/state';
 import { markdown } from '@codemirror/lang-markdown';
-import { oneDark } from '@codemirror/theme-one-dark';
+import { HighlightStyle, syntaxHighlighting } from '@codemirror/language';
+import { tags } from '@lezer/highlight';
 import { autocompletion, completionKeymap } from '@codemirror/autocomplete';
+
+// The colours are the glass of the kaleidoscope: an element looks the same on both sides of the mirror.
+// The order matters: a mark inside a heading, a quote, code or a link takes their colour.
+const glass = HighlightStyle.define([
+    { tag: tags.processingInstruction, color: 'var(--amber)' },
+    { tag: tags.heading, color: 'var(--ruby)', fontWeight: '700' },
+    { tag: tags.quote, color: 'var(--leaf)' },
+    { tag: tags.monospace, color: 'var(--sky)' },
+    { tag: [tags.link, tags.url], color: 'var(--violet)' },
+    { tag: tags.strong, fontWeight: '700' },
+    { tag: tags.emphasis, fontStyle: 'italic' },
+    { tag: tags.strikethrough, textDecoration: 'line-through' },
+    { tag: [tags.keyword, tags.tagName], color: 'var(--violet)' },
+    { tag: [tags.string, tags.attributeValue], color: 'var(--leaf)' },
+    { tag: [tags.number, tags.bool, tags.attributeName], color: 'var(--amber)' },
+    { tag: tags.comment, color: 'var(--muted)' }
+]);
 
 export class MarkdownEditor {
     constructor(container, options = {}) {
@@ -20,6 +38,7 @@ export class MarkdownEditor {
         
         this.view = null;
         this.themeCompartment = new Compartment();
+        this.completionCompartment = new Compartment();
         this.completions = this.createMarkdownCompletions();
         this.init();
     }
@@ -29,6 +48,9 @@ export class MarkdownEditor {
         const extensions = [
             basicSetup,
             markdown(),
+            EditorView.lineWrapping,
+            syntaxHighlighting(glass),
+            EditorView.contentAttributes.of({ 'aria-labelledby': 'editor-title' }),
             this.themeCompartment.of(this.getThemeExtension(this.options.theme)),
             keymap.of(completionKeymap),
             EditorView.updateListener.of((update) => {
@@ -46,12 +68,7 @@ export class MarkdownEditor {
             })
         ];
 
-        // Add autocompletion if enabled
-        if (this.options.autoComplete) {
-            extensions.push(autocompletion({
-                override: [this.markdownCompletionSource.bind(this)]
-            }));
-        }
+        extensions.push(this.completionCompartment.of(this.getCompletionExtension(this.options.autoComplete)));
 
         const state = EditorState.create({
             doc: this.options.initialContent || '',
@@ -185,13 +202,17 @@ export class MarkdownEditor {
     }
 
     getThemeExtension(theme) {
-        return theme === 'dark' ? oneDark : [];
+        return EditorView.darkTheme.of(theme === 'dark');
+    }
+
+    getCompletionExtension(enabled) {
+        return autocompletion({ override: enabled ? [this.markdownCompletionSource.bind(this)] : [] });
     }
 
     // Toggle autocompletion
     toggleAutoComplete(enabled) {
         this.options.autoComplete = enabled;
-        // Note: In a real implementation, you'd need to reconfigure the editor
+        this.view.dispatch({ effects: this.completionCompartment.reconfigure(this.getCompletionExtension(enabled)) });
     }
 
     // Focus the editor
@@ -217,6 +238,14 @@ export class MarkdownEditor {
 
         const selection = this.view.state.selection.main;
         return this.view.state.doc.sliceString(selection.from, selection.to);
+    }
+
+    getSelectedText() {
+        return this.getSelection();
+    }
+
+    replaceSelectedText(text) {
+        this.view.dispatch(this.view.state.replaceSelection(text));
     }
 
     // Set selection
@@ -252,13 +281,6 @@ export class MarkdownEditor {
             selection: { anchor: pos, head: pos },
             scrollIntoView: true
         });
-    }
-
-    // Focus the editor
-    focus() {
-        if (this.view) {
-            this.view.focus();
-        }
     }
 
     // Destroy the editor

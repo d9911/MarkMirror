@@ -6,37 +6,6 @@ export class FileHandler {
         this.supportedTypes = ['.md', '.txt'];
     }
 
-    // Import file from user's device
-    async importFile() {
-        return new Promise((resolve, reject) => {
-            const input = document.createElement('input');
-            input.type = 'file';
-            input.accept = this.supportedTypes.join(',');
-            
-            input.onchange = async (event) => {
-                const file = event.target.files[0];
-                if (!file) {
-                    reject(new Error('No file selected'));
-                    return;
-                }
-
-                try {
-                    const content = await this.readFileAsText(file);
-                    resolve({
-                        content,
-                        filename: file.name,
-                        size: file.size,
-                        type: file.type
-                    });
-                } catch (error) {
-                    reject(error);
-                }
-            };
-
-            input.click();
-        });
-    }
-
     // Read file as text
     readFileAsText(file) {
         return new Promise((resolve, reject) => {
@@ -72,10 +41,11 @@ export class FileHandler {
 
     // Create full HTML document with embedded styles
     createFullHTMLDocument(content) {
+        const { lang } = document.documentElement;
         const styles = this.getEmbeddedStyles();
         
         return `<!DOCTYPE html>
-<html lang="ru">
+<html lang="${lang}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
